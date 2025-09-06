@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chatbot del Corso – Template n8n</title>
+  <meta name="description" content="Pagina chatbot per studenti integrata con n8n, personalizzabile, con input vocale e feedback thumbs up/down.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#ffffff; --bg-soft:#f5f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --primary:#2563eb; --primary-contrast:#ffffff; --border:#e5e7eb; --user-bubble:#e2e8f0; --assistant-bubble:#eef2ff; --shadow:0 10px 30px rgba(2,6,23,.08); --radius:18px; }
+    [data-theme="accademia"]{ --bg:#f7faff; --bg-soft:#eef5ff; --card:#ffffff; --text:#0b1220; --muted:#475569; --primary:#1d4ed8; --primary-contrast:#ffffff; --border:#dbe3f8; --user-bubble:#e9eefc; --assistant-bubble:#e6f0ff; --shadow:0 10px 30px rgba(16,37,84,.1); }
+    [data-theme="tramonto"]{ --bg:#fff7f6; --bg-soft:#ffecea; --card:#ffffff; --text:#231f20; --muted:#5b5555; --primary:#ef4444; --primary-contrast:#ffffff; --border:#ffd5cf; --user-bubble:#ffe1dc; --assistant-bubble:#fff0ee; --shadow:0 10px 30px rgba(190,24,93,.1); }
+    [data-theme="bosco"]{ --bg:#f6fff9; --bg-soft:#e8f7ee; --card:#ffffff; --text:#0f1e16; --muted:#3f5d4c; --primary:#16a34a; --primary-contrast:#ffffff; --border:#cfe9da; --user-bubble:#dff5e7; --assistant-bubble:#eefaf3; --shadow:0 10px 30px rgba(4,120,87,.1); }
+    [data-theme="scuro"]{ --bg:#0b1220; --bg-soft:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#94a3b8; --primary:#60a5fa; --primary-contrast:#0b1220; --border:#1f2937; --user-bubble:#1f2937; --assistant-bubble:#0f172a; --shadow:0 12px 32px rgba(0,0,0,.35); }
+
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(1200px 600px at 85% -100px,var(--bg-soft),transparent 60%),radial-gradient(1000px 500px at -20% -40px,var(--bg-soft),transparent 60%),var(--bg);color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:24px;display:grid;gap:20px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:100dvh}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+    .brand .title{font-weight:700;letter-spacing:.2px}
+    .brand .subtitle{color:var(--muted);font-size:14px}
+    .controls{display:flex;gap:10px;align-items:center}
+    .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
+    .pill{cursor:default}
+
+    .logos{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px}
+    .logos img{height:36px;width:auto;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:4px}
+
+    .main{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    @media(max-width:900px){.main{grid-template-columns:1fr}}
+
+    .chat-card,.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:400px}
+    .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+    .msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.45;border:1px solid var(--border);box-shadow:0 2px 10px rgba(2,6,23,.04);position:relative}
+    .msg.user{align-self:flex-end;background:var(--user-bubble)}
+    .msg.assistant{align-self:flex-start;background:var(--assistant-bubble)}
+    .msg .role{font-weight:600;font-size:12px;opacity:.7;display:block;margin-bottom:4px}
+
+    .feedback{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .fb-btn{border:1px solid var(--border);background:var(--bg);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+    .fb-btn[aria-pressed="true"]{outline:2px solid var(--primary)}
+    .fb-form{display:none;margin-top:8px}
+    .fb-form textarea{width:100%;min-height:60px;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--bg);color:var(--text);font:inherit}
+    .fb-actions{display:flex;gap:8px;margin-top:6px}
+    .fb-submit{background:var(--primary);color:var(--primary-contrast);border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .fb-cancel{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:10px;cursor:pointer}
+
+    .composer{display:flex;gap:12px;padding:12px;border-top:1px solid var(--border)}
+    .input{flex:1;resize:none;border:1px solid var(--border);border-radius:14px;padding:12px 12px;min-height:48px;font:inherit;background:var(--bg);color:var(--text)}
+    .buttons{display:flex;gap:8px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--primary);color:var(--primary-contrast);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn.secondary{background:var(--bg);color:var(--text)}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+
+    .info-card header{padding:14px 16px;border-bottom:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0}
+    .info-card .content{padding:16px;display:grid;gap:12px}
+    .info-card h3{margin:0;font-size:18px}
+    .content .chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);font-size:12px}
+
+    .small{font-size:12px;color:var(--muted)}
+    .loader{display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:0 16px 12px}
+    .dot{width:6px;height:6px;background:var(--muted);border-radius:999px;animation:blink 1s infinite alternate}
+    .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+    @keyframes blink{from{opacity:.2}to{opacity:1}}
+
+    footer{text-align:center;color:var(--muted);font-size:12px;padding-bottom:8px}
+    a{color:var(--primary);text-decoration:none}
+  </style>
+</head>
+<body>
+  <script>
+    const CONFIG = {
+      botName: "Assistente del Corso",
+      courseSubtitle: "Chatbot AI per studenti – Università",
+      logoUrl: "https://raw.githubusercontent.com/encharm/Font-Awesome-SVG-PNG/master/black/png/64/comments-o.png",
+      n8nWebhookUrl: "https://TUO-WEBHOOK-N8N/webhook/ai-chat",
+      feedbackWebhookUrl: "https://TUO-WEBHOOK-N8N/webhook/ai-feedback",
+      // Loghi in alto a destra — sostituisci con i tuoi URL
+      labLogoUrl: "https://example.com/logo-lab-pedagogia.png",
+      uniLogoUrl: "https://example.com/logo-universita.png",
+      defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
+      canDo: [
+        "Risponde a domande sui materiali del corso (programmi, scadenze, FAQ)",
+        "Aiuta a chiarire concetti teorici con spiegazioni e esempi",
+        "Fornisce risorse aggiuntive (link, definizioni, riassunti)"
+      ],
+      cannotDo: [
+        "Non sostituisce lo studio né garantisce la correttezza assoluta",
+        "Non fornisce risposte su argomenti estranei al corso",
+        "Non elabora giudizi finali o voti ufficiali"
+      ],
+      disclaimer: "Usa il bot in modo responsabile. Verifica sempre con i materiali ufficiali.",
+      welcome: "Ciao! Sono l'assistente del corso. Scrivi una domanda oppure usa il microfono.",
+      fetchOptions: { timeoutMs: 45000 }
+    };
+  </script>
+
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <img id="logo" alt="Logo bot" />
+        <div>
+          <div class="title" id="title"></div>
+          <div class="subtitle" id="subtitle"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <span class="pill small">n8n-ready</span>
+        <select id="themeSelect" class="select" title="Tema">
+          <option value="accademia">Accademia (blu)</option>
+          <option value="tramonto">Tramonto</option>
+          <option value="bosco">Bosco</option>
+          <option value="scuro">Scuro</option>
+          <option value="">Chiaro</option>
+        </select>
+      </div>
+
+      <div class="logos">
+        <img id="labLogo" alt="Laboratorio di Pedagogia Sperimentale e Multimedia" />
+        <img id="uniLogo" alt="Università" />
+      </div>
+    </header>
+
+    <section class="main">
+      <div class="chat-card">
+        <div class="chat-log" id="chatLog"></div>
+        <div class="loader" id="loader"><span class="dot"></span><span class="dot"></span><span class="dot"></span> L'assistente sta scrivendo…</div>
+        <div class="composer">
+          <textarea id="input" class="input" placeholder="Scrivi qui… (Invio per inviare, Shift+Invio per andare a capo)"></textarea>
+          <div class="buttons">
+            <button id="micBtn" class="btn secondary" title="Dettatura vocale">🎤</button>
+            <button id="sendBtn" class="btn" title="Invia">Invia ⮕</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-card">
+        <header><h3>Come usare il bot</h3></header>
+        <div class="content">
+          <div class="chip">Cosa può fare</div>
+          <ul id="canDo"></ul>
+          <div class="chip">Cosa non può fare</div>
+          <ul id="cannotDo"></ul>
+          <p class="small" id="disclaimer"></p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span class="small">© <span id="year"></span> – Chatbot del corso • Template gratuito (GitHub Pages / Netlify / Vercel)</span>
+    </footer>
+  </div>
+
+  <script>
+    const chatLog = document.getElementById('chatLog');
+    const inputEl = document.getElementById('input');
+    const sendBtn = document.getElementById('sendBtn');
+    const micBtn = document.getElementById('micBtn');
+    const loader = document.getElementById('loader');
+
+    document.getElementById('logo').src = CONFIG.logoUrl;
+    document.getElementById('labLogo').src = CONFIG.labLogoUrl;
+    document.getElementById('uniLogo').src = CONFIG.uniLogoUrl;
+    document.getElementById('title').textContent = CONFIG.botName;
+    document.getElementById('subtitle').textContent = CONFIG.courseSubtitle;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function listInto(id, arr){ const ul=document.getElementById(id); arr.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); }
+    listInto('canDo', CONFIG.canDo); listInto('cannotDo', CONFIG.cannotDo);
+    document.getElementById('disclaimer').textContent = CONFIG.disclaimer;
+
+    const themeSelect = document.getElementById('themeSelect');
+    function applyTheme(theme){ if(theme){ document.body.setAttribute('data-theme', theme); } else { document.body.removeAttribute('data-theme'); } localStorage.setItem('chat_theme', theme || ''); }
+    themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
+    themeSelect.addEventListener('change', e => applyTheme(e.target.value));
+
+    function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
+    function addMessage(role, text){
+      const id = genId();
+      const msg = document.createElement('div');
+      msg.className = `msg ${role}`; msg.dataset.id = id;
+      const who = role === 'user' ? 'Tu' : CONFIG.botName;
+      msg.innerHTML = `<span class="role">${who}</span>` + sanitize(text);
+      if(role === 'assistant') msg.appendChild(renderFeedback(id));
+      chatLog.appendChild(msg); chatLog.scrollTop = chatLog.scrollHeight; return id;
+    }
+
+    function renderFeedback(messageId){
+      const wrap = document.createElement('div'); wrap.className = 'feedback';
+      const up = document.createElement('button'); up.className='fb-btn'; up.textContent='👍'; up.title='Utile'; up.setAttribute('aria-pressed','false');
+      const down = document.createElement('button'); down.className='fb-btn'; down.textContent='👎'; down.title='Non utile'; down.setAttribute('aria-pressed','false');
+      const form = document.createElement('div'); form.className='fb-form';
+      form.innerHTML = `<textarea placeholder="Aggiungi un commento (facoltativo)…"></textarea>
+                        <div class='fb-actions'>
+                          <button class='fb-submit'>Invia feedback</button>
+                          <button class='fb-cancel'>Annulla</button>
+                        </div>`;
+      let rating = null;
+      function select(val){ rating = val; up.setAttribute('aria-pressed', val==='up'); down.setAttribute('aria-pressed', val==='down'); form.style.display='block'; }
+      up.addEventListener('click', ()=> select('up'));
+      down.addEventListener('click', ()=> select('down'));
+      form.querySelector('.fb-cancel').addEventListener('click', ()=>{ rating=null; up.setAttribute('aria-pressed','false'); down.setAttribute('aria-pressed','false'); form.style.display='none'; });
+      form.querySelector('.fb-submit').addEventListener('click', async ()=>{
+        const comment = form.querySelector('textarea').value.trim();
+        try { await sendFeedback({ messageId, rating, comment }); wrap.innerHTML = `<span class='small'>✅ Grazie per il feedback!</span>`; }
+        catch(e){ wrap.appendChild(document.createElement('div')).innerHTML = `<span class='small'>⚠️ Errore invio feedback.</span>`; }
+      });
+      wrap.appendChild(up); wrap.appendChild(down); wrap.appendChild(form); return wrap;
+    }
+
+    function setLoading(v){ loader.style.display = v ? 'flex' : 'none'; sendBtn.disabled = v; }
+
+    const sessionId = (()=>{ const key='chat_session_id'; const existing=localStorage.getItem(key); if(existing) return existing; const id=genId(); localStorage.setItem(key,id); return id; })();
+
+    async function withTimeout(promise, ms){ return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]); }
+
+    async function sendToN8N(userText){
+      const payload = { message: userText, sessionId };
+      const headers = { 'Content-Type': 'application/json' };
+      const res = await withTimeout(fetch(CONFIG.n8nWebhookUrl, { method: 'POST', headers, body: JSON.stringify(payload) }), CONFIG.fetchOptions.timeoutMs);
+      const contentType = res.headers.get('content-type') || '';
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      if(contentType.includes('application/json')){ const json = await res.json(); return json.answer || json.data?.answer || JSON.stringify(json); }
+      return await res.text();
+    }
+
+    async function sendFeedback({ messageId, rating, comment }){
+      if(!CONFIG.feedbackWebhookUrl) throw new Error('feedbackWebhookUrl non configurato');
+      const lastUserMsg = Array.from(document.querySelectorAll('.msg.user')).pop();
+      const lastAssistantMsg = Array.from(document.querySelectorAll('.msg.assistant')).pop();
+      const payload = {
+        sessionId,
+        messageId,
+        rating,
+        comment: comment || null,
+        timestamp: new Date().toISOString(),
+        userAgent: navigator.userAgent,
+        lastUserText: lastUserMsg ? lastUserMsg.textContent.replace(/^Tu\s*/, '') : null,
+        assistantText: lastAssistantMsg ? lastAssistantMsg.textContent.replace(/^.+?\s*/, '') : null
+      };
+      const headers = { 'Content-Type': 'application/json' };
+      const res = await withTimeout(fetch(CONFIG.feedbackWebhookUrl, { method:'POST', headers, body: JSON.stringify(payload) }), CONFIG.fetchOptions.timeoutMs);
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      return true;
+    }
+
+    async function handleSend(){
+      const text = inputEl.value.trim(); if(!text) return;
+      addMessage('user', text); inputEl.value = '';
+      try{ setLoading(true); const reply = await sendToN8N(text); addMessage('assistant', reply); }
+      catch(err){ addMessage('assistant', `⚠️ Errore durante il recupero della risposta. Dettagli: <code>${escapeHtml(err.message)}</code>`); }
+      finally{ setLoading(false); }
+    }
+
+    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s])); }
+    function sanitize(str){ return escapeHtml(String(str)).replace(/\n/g, '<br/>'); }
+
+    sendBtn.addEventListener('click', handleSend);
+    inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
+
+    let recognition = null;
+    if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SR(); recognition.lang = 'it-IT'; recognition.interimResults = false; recognition.maxAlternatives = 1;
+      recognition.onresult = (event)=>{ const transcript = event.results[0][0].transcript; inputEl.value = (inputEl.value + ' ' + transcript).trim(); inputEl.focus(); };
+      recognition.onerror = ()=>{ micBtn.classList.remove('recording'); };
+      recognition.onend = ()=>{ micBtn.classList.remove('recording'); };
+      micBtn.addEventListener('click', ()=>{ if(micBtn.classList.contains('recording')){ recognition.stop(); return; } try { recognition.start(); micBtn.classList.add('recording'); } catch {} });
+    } else { micBtn.disabled = true; micBtn.title = 'Input vocale non supportato nel browser'; }
+
+    addMessage('assistant', CONFIG.welcome);
+  </script>
+</body>
+</html>
