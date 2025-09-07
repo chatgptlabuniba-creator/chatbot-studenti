@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chatbot del Corso – Template n8n</title>
-  <meta name="description" content="Pagina chatbot per studenti integrata con n8n, personalizzabile, con input vocale e feedback thumbs up/down.">
+  <title>Chatbot del Corso – n8n</title>
+  <meta name="description" content="Chatbot per studenti integrato con n8n, con guida all’uso e simulazione d’esame.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,15 +27,18 @@
     .controls{display:flex;gap:10px;align-items:center}
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
-
     .logos{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px}
     .logos img{height:36px;width:auto;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:4px}
 
     .main{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
     @media(max-width:900px){.main{grid-template-columns:1fr}}
 
-    .chat-card,.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:400px}
-    .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+    .chat-card,.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:520px}
+    .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+
+    /* Riga messaggio con avatar (solo assistant) */
+    .msg-row{display:flex;align-items:flex-start;gap:10px}
+    .avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);object-fit:cover;flex:0 0 36px}
     .msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.45;border:1px solid var(--border);box-shadow:0 2px 10px rgba(2,6,23,.04);position:relative}
     .msg.user{align-self:flex-end;background:var(--user-bubble)}
     .msg.assistant{align-self:flex-start;background:var(--assistant-bubble)}
@@ -61,6 +64,8 @@
     .info-card .content{padding:16px;display:grid;gap:12px}
     .info-card h3{margin:0;font-size:18px}
     .content .chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);font-size:12px}
+    .tips{margin:0 0 8px 16px}
+    .tips li{margin:6px 0}
 
     .small{font-size:12px;color:var(--muted)}
     .loader{display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:0 16px 12px}
@@ -74,7 +79,7 @@
 </head>
 <body>
   <script>
-    // Se sei su GitHub Pages usa l'host n8n; se sei su n8n stesso usa stesso-origin (niente CORS)
+    // Se sei su GitHub Pages usa l'host n8n; se sei su n8n stesso usa same-origin (niente CORS)
     const SAME_ORIGIN_BASE = '';
     const N8N_HOST = 'https://n8n.78.46.243.48.sslip.io';
     const ORIGIN_BASE = location.hostname.endsWith('github.io') ? N8N_HOST : SAME_ORIGIN_BASE;
@@ -83,20 +88,27 @@
       botName: "Assistente del Corso",
       courseSubtitle: "Chatbot AI per studenti – Università",
       logoUrl: "https://raw.githubusercontent.com/encharm/Font-Awesome-SVG-PNG/master/black/png/64/comments-o.png",
+      botAvatarUrl: "https://raw.githubusercontent.com/chrisrude/placeholder-avatars/main/avatar-bot.png",
       n8nWebhookUrl: ORIGIN_BASE + "/webhook/chatbot",
       feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
       labLogoUrl: "https://example.com/logo-lab-pedagogia.png",
       uniLogoUrl: "https://example.com/logo-universita.png",
       defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
       canDo: [
-        "Risponde a domande sui materiali del corso (programmi, scadenze, FAQ)",
-        "Aiuta a chiarire concetti teorici con spiegazioni e esempi",
-        "Fornisce risorse aggiuntive (link, definizioni, riassunti)"
+        "Risponde a domande su programma, scadenze, FAQ del corso",
+        "Chiarisce concetti con spiegazioni ed esempi",
+        "Suggerisce risorse (link, definizioni, riassunti) pertinenti"
       ],
       cannotDo: [
-        "Non sostituisce lo studio né garantisce la correttezza assoluta",
+        "Non sostituisce lo studio individuale",
         "Non fornisce risposte su argomenti estranei al corso",
-        "Non elabora giudizi finali o voti ufficiali"
+        "Non emette giudizi o voti ufficiali"
+      ],
+      promptTips: [
+        "Sii specifico: “Spiegami la differenza tra X e Y con un esempio pratico”.",
+        "Dai contesto: livello del corso, autore o capitolo.",
+        "Chiedi formato: “In 5 bullet chiari + 1 esempio d’esame”.",
+        "Se la risposta non è chiara: “Riformula più semplice, 3 punti”."
       ],
       disclaimer: "Usa il bot in modo responsabile. Verifica sempre con i materiali ufficiali.",
       welcome: "Ciao! Sono l'assistente del corso. Scrivi una domanda oppure usa il microfono.",
@@ -148,16 +160,23 @@
         <header><h3>Come usare il bot</h3></header>
         <div class="content">
           <div class="chip">Cosa può fare</div>
-          <ul id="canDo"></ul>
+          <ul id="canDo" class="tips"></ul>
           <div class="chip">Cosa non può fare</div>
-          <ul id="cannotDo"></ul>
-          <p class="small" id="disclaimer"></p>
+          <ul id="cannotDo" class="tips"></ul>
+          <div class="chip">Mini-guida ai prompt</div>
+          <ul id="promptTips" class="tips"></ul>
+
+          <div class="chip">Preparati all’esame</div>
+          <p class="small">Simulazione Q&A guidata, una domanda alla volta. (Nel prossimo step abilitiamo la logica lato n8n)</p>
+          <button id="startExamBtn" class="btn secondary" style="width:100%">Avvia simulazione</button>
+
+          <p class="small" id="disclaimer" style="margin-top:12px"></p>
         </div>
       </aside>
     </section>
 
     <footer>
-      <span class="small">© <span id="year"></span> – Chatbot del corso • Template gratuito (GitHub Pages / Netlify / Vercel)</span>
+      <span class="small">© <span id="year"></span> – Chatbot del corso • n8n + Nginx</span>
     </footer>
   </div>
 
@@ -167,6 +186,7 @@
     const sendBtn = document.getElementById('sendBtn');
     const micBtn = document.getElementById('micBtn');
     const loader = document.getElementById('loader');
+    const startExamBtn = document.getElementById('startExamBtn');
 
     document.getElementById('logo').src = CONFIG.logoUrl;
     document.getElementById('labLogo').src = CONFIG.labLogoUrl;
@@ -175,32 +195,41 @@
     document.getElementById('subtitle').textContent = CONFIG.courseSubtitle;
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    function listInto(id, arr){
-      const ul = document.getElementById(id);
-      arr.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
-    }
-    listInto('canDo', CONFIG.canDo);
-    listInto('cannotDo', CONFIG.cannotDo);
+    function listInto(id, arr){ const ul=document.getElementById(id); ul.innerHTML=''; arr.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); }
+    listInto('canDo', CONFIG.canDo); listInto('cannotDo', CONFIG.cannotDo); listInto('promptTips', CONFIG.promptTips);
     document.getElementById('disclaimer').textContent = CONFIG.disclaimer;
 
     const themeSelect = document.getElementById('themeSelect');
-    function applyTheme(theme){
-      if(theme){ document.body.setAttribute('data-theme', theme); }
-      else { document.body.removeAttribute('data-theme'); }
-      localStorage.setItem('chat_theme', theme || '');
-    }
+    function applyTheme(theme){ if(theme){ document.body.setAttribute('data-theme', theme); } else { document.body.removeAttribute('data-theme'); } localStorage.setItem('chat_theme', theme || ''); }
     themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
     themeSelect.addEventListener('change', e => applyTheme(e.target.value));
 
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
-    function addMessage(role, text){
-      const id = genId();
+
+    function addAssistantMessage(text){
+      const row = document.createElement('div');
+      row.className = 'msg-row';
+      const avatar = document.createElement('img');
+      avatar.className = 'avatar';
+      avatar.src = CONFIG.botAvatarUrl;
+      avatar.alt = 'Bot';
       const msg = document.createElement('div');
-      msg.className = `msg ${role}`; msg.dataset.id = id;
-      const who = role === 'user' ? 'Tu' : CONFIG.botName;
+      msg.className = 'msg assistant';
+      const who = CONFIG.botName;
       msg.innerHTML = `<span class="role">${who}</span>` + sanitize(text);
-      if(role === 'assistant') msg.appendChild(renderFeedback(id));
-      chatLog.appendChild(msg); chatLog.scrollTop = chatLog.scrollHeight; return id;
+      msg.appendChild(renderFeedback(genId()));
+      row.appendChild(avatar);
+      row.appendChild(msg);
+      chatLog.appendChild(row);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function addUserMessage(text){
+      const msg = document.createElement('div');
+      msg.className = 'msg user';
+      msg.innerHTML = `<span class="role">Tu</span>` + sanitize(text);
+      chatLog.appendChild(msg);
+      chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function renderFeedback(messageId){
@@ -217,9 +246,7 @@
       function select(val){ rating = val; up.setAttribute('aria-pressed', val==='up'); down.setAttribute('aria-pressed', val==='down'); form.style.display='block'; }
       up.addEventListener('click', ()=> select('up'));
       down.addEventListener('click', ()=> select('down'));
-      form.querySelector('.fb-cancel').addEventListener('click', ()=>{
-        rating=null; up.setAttribute('aria-pressed','false'); down.setAttribute('aria-pressed','false'); form.style.display='none';
-      });
+      form.querySelector('.fb-cancel').addEventListener('click', ()=>{ rating=null; up.setAttribute('aria-pressed','false'); down.setAttribute('aria-pressed','false'); form.style.display='none'; });
       form.querySelector('.fb-submit').addEventListener('click', async ()=>{
         const comment = form.querySelector('textarea').value.trim();
         try { await sendFeedback({ messageId, rating, comment }); wrap.innerHTML = `<span class='small'>✅ Grazie per il feedback!</span>`; }
@@ -232,9 +259,7 @@
 
     const sessionId = (()=>{ const key='chat_session_id'; const existing=localStorage.getItem(key); if(existing) return existing; const id=genId(); localStorage.setItem(key,id); return id; })();
 
-    async function withTimeout(promise, ms){
-      return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]);
-    }
+    async function withTimeout(promise, ms){ return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]); }
 
     async function sendToN8N(userText){
       const payload = { message: userText, sessionId };
@@ -246,7 +271,6 @@
         cache: 'no-store',
         credentials: 'omit',
       });
-
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const ct = res.headers.get('content-type') || '';
       if (ct.includes('application/json')) {
@@ -259,14 +283,14 @@
     async function sendFeedback({ messageId, rating, comment }){
       if(!CONFIG.feedbackWebhookUrl) throw new Error('feedbackWebhookUrl non configurato');
       const lastUserMsg = Array.from(document.querySelectorAll('.msg.user')).pop();
-      const lastAssistantMsg = Array.from(document.querySelectorAll('.msg.assistant')).pop();
+      const lastAssistantRow = Array.from(document.querySelectorAll('.msg.assistant')).pop();
       const payload = {
         sessionId, messageId, rating,
         comment: comment || null,
         timestamp: new Date().toISOString(),
         userAgent: navigator.userAgent,
         lastUserText: lastUserMsg ? lastUserMsg.textContent.replace(/^Tu\s*/, '') : null,
-        assistantText: lastAssistantMsg ? lastAssistantMsg.textContent.replace(/^.+?\s*/, '') : null
+        assistantText: lastAssistantRow ? lastAssistantRow.textContent.replace(/^.+?\s*/, '') : null
       };
       const headers = { 'Content-Type': 'application/json' };
       const res = await withTimeout(fetch(CONFIG.feedbackWebhookUrl, { method:'POST', headers, body: JSON.stringify(payload) }), CONFIG.fetchOptions.timeoutMs);
@@ -276,9 +300,9 @@
 
     async function handleSend(){
       const text = inputEl.value.trim(); if(!text) return;
-      addMessage('user', text); inputEl.value = '';
-      try{ setLoading(true); const reply = await sendToN8N(text); addMessage('assistant', reply); }
-      catch(err){ addMessage('assistant', `⚠️ Errore durante il recupero della risposta. Dettagli: <code>${escapeHtml(err.message)}</code>`); }
+      addUserMessage(text); inputEl.value = '';
+      try{ setLoading(true); const reply = await sendToN8N(text); addAssistantMessage(reply); }
+      catch(err){ addAssistantMessage(`⚠️ Errore durante il recupero della risposta. Dettagli: <code>${escapeHtml(err.message)}</code>`); }
       finally{ setLoading(false); }
     }
 
@@ -288,18 +312,19 @@
     sendBtn.addEventListener('click', handleSend);
     inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
 
-    let recognition = null;
-    if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      recognition = new SR(); recognition.lang = 'it-IT'; recognition.interimResults = false; recognition.maxAlternatives = 1;
-      recognition.onresult = (event)=>{ const transcript = event.results[0][0].transcript; inputEl.value = (inputEl.value + ' ' + transcript).trim(); inputEl.focus(); };
-      recognition.onerror = ()=>{ micBtn.classList.remove('recording'); };
-      recognition.onend = ()=>{ micBtn.classList.remove('recording'); };
-      micBtn.addEventListener('click', ()=>{ if(micBtn.classList.contains('recording')){ recognition.stop(); return; } try { recognition.start(); micBtn.classList.add('recording'); } catch {} });
-    } else { micBtn.disabled = true; micBtn.title = 'Input vocale non supportato nel browser'; }
+    // Pulsante "Preparati all’esame": invia un comando speciale (lo useremo dopo in n8n)
+    startExamBtn.addEventListener('click', ()=>{
+      addUserMessage('/esame start');
+      handleSendInternal('/esame start');
+    });
+    async function handleSendInternal(text){
+      try{ setLoading(true); const reply = await sendToN8N(text); addAssistantMessage(reply); }
+      catch(err){ addAssistantMessage(`⚠️ Errore: <code>${escapeHtml(err.message)}</code>`); }
+      finally{ setLoading(false); }
+    }
 
     // Messaggio di benvenuto
-    addMessage('assistant', CONFIG.welcome);
+    addAssistantMessage(CONFIG.welcome);
   </script>
 </body>
 </html>
