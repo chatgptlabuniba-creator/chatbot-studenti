@@ -91,8 +91,11 @@
       botAvatarUrl: "https://raw.githubusercontent.com/chrisrude/placeholder-avatars/main/avatar-bot.png",
       n8nWebhookUrl: ORIGIN_BASE + "/webhook/chatbot",
       feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
-      labLogoUrl: "https://example.com/logo-lab-pedagogia.png",
-      uniLogoUrl: "https://example.com/logo-universita.png",
+      logoUrl: "/chatbot/assets/lab.png",       // logo in alto a sinistra (puoi mettere /chatbot/assets/uni.png se preferisci)
+      botAvatarUrl: "/chatbot/assets/bot.jpeg", // avatar tondo del bot accanto alle risposte
+      labLogoUrl: "/chatbot/assets/lab.png",    // logo in alto a destra (lab)
+      uniLogoUrl: "/chatbot/assets/uni.png",    // logo in alto a destra (UNIBA)
+
       defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
       canDo: [
         "Risponde a domande su programma, scadenze, FAQ del corso",
