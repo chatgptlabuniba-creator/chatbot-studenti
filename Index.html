@@ -42,7 +42,7 @@
       min-height:100dvh
     }
 
-    /* ====== HEADER PULITO con loghi a destra ====== */
+    /* ====== HEADER con loghi a destra ====== */
     header{
       display:grid;
       grid-template-columns:auto 1fr auto; /* brand | spazio | loghi */
@@ -52,7 +52,6 @@
       border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
     }
     .brand{display:flex;align-items:center;gap:14px;min-width:0}
-    /* Infografica nera “IA” (sostituisce riquadro precedente) */
     .ai-badge{
       width:54px;height:54px;flex:0 0 54px;border-radius:14px;
       background:#0b1220; display:grid;place-items:center;
@@ -63,36 +62,34 @@
     .brand-text .title{font-weight:800;letter-spacing:.2px;font-size:18px}
     .brand-text .subtitle{color:var(--muted);font-size:14px;margin-top:2px}
 
-    /* Loghi LAB + UniBA, affiancati, proporzionati, senza sovrapposizioni */
     .logos{display:flex;align-items:center;gap:14px}
     .logos img{
       height:32px; max-width:140px; object-fit:contain;
       background:transparent; border:none; padding:0; border-radius:0;
-      filter:none; /* niente ombre/bordi invadenti */
+      filter:none;
     }
 
-    /* Controlli (tema, stato) */
     .controls{display:flex;gap:10px;align-items:center;justify-self:center}
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
 
     /* ====== TABS (schede colonna destra) ====== */
-  .tabs{display:flex;gap:8px;flex-wrap:wrap}
-  .tab{
-  background:var(--bg);
-  border:1px solid var(--border);
-  padding:8px 12px;
-  border-radius:999px;
-  cursor:pointer;
-  font-weight:600;
-  }
-  .tab.is-active{
-  background:var(--primary);
-  color:var(--primary-contrast);
-  border-color:var(--primary);
-  }
-  .tab-panel.is-hidden{display:none}
-    
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{
+      background:var(--bg);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .tab.is-active{
+      background:var(--primary);
+      color:var(--primary-contrast);
+      border-color:var(--primary);
+    }
+    .tab-panel.is-hidden{display:none}
+
     /* ====== MAIN ====== */
     .main{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
     @media(max-width:1000px){.main{grid-template-columns:1fr}}
@@ -103,14 +100,11 @@
     }
 
     /* Chat log scrollabile & composer fisso (sticky) */
-    .chat-wrap{position:relative;display:flex;flex-direction:column;min-height:0; /* per flex overflow */}
-    .chat-log{
-      padding:18px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth;
-    }
+    .chat-wrap{position:relative;display:flex;flex-direction:column;min-height:0}
+    .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
     .composer{
-      position:sticky; bottom:0; z-index:1;
-      display:flex; gap:12px; padding:12px;
-      border-top:1px solid var(--border);
+      position:sticky;bottom:0;z-index:1;
+      display:flex;gap:12px;padding:12px;border-top:1px solid var(--border);
       background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));
       backdrop-filter:saturate(1.1);
     }
@@ -120,10 +114,11 @@
     .chat-log::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:12px}
     .chat-log::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:12px;border:3px solid var(--scrollbar-track)}
     .chat-log::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-hover)}
+
     /* Frecce su/giù per lo scroll */
     .scroll-ctrl{
-      position:absolute; right:6px; top:8px; display:flex; flex-direction:column; gap:6px;
-      pointer-events:none; /* i bottoni riabilitano i click */
+      position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:6px;
+      pointer-events:none;
     }
     .scroll-ctrl button{
       pointer-events:auto;
@@ -181,18 +176,15 @@
 
     const CONFIG = {
       botName: "Lab Balda Bot",
-      courseSubtitle: "Il chatbot di IA per gli studenti di SFP", // <- testo nuovo
-
-      // Immagini locali
-      logoUrl: "/chatbot/assets/lab.png",       // (non più mostrato in header; lasciato per retro-compatibilità)
+      courseSubtitle: "Il chatbot di IA per gli studenti di SFP",
+      // Immagini
+      logoUrl: "/chatbot/assets/lab.png",
       botAvatarUrl: "/chatbot/assets/bot.jpeg",
       labLogoUrl: "/chatbot/assets/lab.png",
       uniLogoUrl: "/chatbot/assets/uni.png",
-
       // Endpoints n8n
       n8nWebhookUrl: ORIGIN_BASE + "/webhook/chatbot",
       feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
-
       defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
       canDo: [
         "Risponde a domande su programma, scadenze, FAQ del corso",
@@ -221,7 +213,6 @@
       <!-- BRAND con infografica nera -->
       <div class="brand">
         <div class="ai-badge" aria-hidden="true">
-          <!-- semplice icona “cervello/circuito” in SVG -->
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 3a3 3 0 0 0-3 3v3H5a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h1v3a3 3 0 0 0 3 3h1"/>
             <path d="M15 3a3 3 0 0 1 3 3v3h1a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-1v3a3 3 0 0 1-3 3h-1"/>
@@ -256,7 +247,6 @@
     <section class="main">
       <div class="chat-card" aria-live="polite">
         <div class="chat-wrap">
-          <!-- frecce di scorrimento -->
           <div class="scroll-ctrl" aria-hidden="true">
             <button id="scrollUp" title="Scorri su">▲</button>
             <button id="scrollDown" title="Scorri giù">▼</button>
@@ -265,7 +255,6 @@
           <div class="chat-log" id="chatLog"></div>
           <div class="loader" id="loader"><span class="dot"></span><span class="dot"></span><span class="dot"></span> L'assistente sta scrivendo…</div>
 
-          <!-- Composer fisso -->
           <div class="composer">
             <textarea id="input" class="input" placeholder="Scrivi qui… (Invio per inviare, Shift+Invio per andare a capo)"></textarea>
             <div class="buttons">
@@ -277,75 +266,83 @@
       </div>
 
       <aside class="info-card">
-  <!-- NAV TAB -->
-  <header>
-    <nav class="tabs" role="tablist" aria-label="Sezioni">
-      <button class="tab is-active" data-tab="guida" role="tab" aria-selected="true">Guida</button>
-      <button class="tab" data-tab="prompt" role="tab" aria-selected="false">Prompt</button>
-      <button class="tab" data-tab="sim" role="tab" aria-selected="false">Simulazione</button>
-    </nav>
-  </header>
+        <!-- NAV TAB -->
+        <header>
+          <nav class="tabs" role="tablist" aria-label="Sezioni">
+            <button class="tab is-active" data-tab="guida" role="tab" aria-selected="true">Guida</button>
+            <button class="tab" data-tab="prompt" role="tab" aria-selected="false">Prompt</button>
+            <button class="tab" data-tab="sim" role="tab" aria-selected="false">Simulazione</button>
+          </nav>
+        </header>
 
-  <!-- PANNELLO: GUIDA -->
-  <div class="content tab-panel" data-panel="guida">
-    <div class="chip">Cosa può fare</div>
-    <ul id="canDo" class="tips"></ul>
+        <!-- PANNELLO: GUIDA -->
+        <div class="content tab-panel" data-panel="guida">
+          <div class="chip">Cosa può fare</div>
+          <ul id="canDo" class="tips"></ul>
 
-    <div class="chip">Cosa non può fare</div>
-    <ul id="cannotDo" class="tips"></ul>
+          <div class="chip">Cosa non può fare</div>
+          <ul id="cannotDo" class="tips"></ul>
 
-    <p class="small" id="disclaimer" style="margin-top:12px"></p>
-    </div>
+          <p class="small" id="disclaimer" style="margin-top:12px"></p>
+        </div>
 
-    <!-- PANNELLO: PROMPT -->
-    <div class="content tab-panel is-hidden" data-panel="prompt">
-    <div class="chip">Mini-guida ai prompt</div>
-    <ul id="promptTips" class="tips"></ul>
-    </div>
+        <!-- PANNELLO: PROMPT -->
+        <div class="content tab-panel is-hidden" data-panel="prompt">
+          <div class="chip">Mini-guida ai prompt</div>
+          <ul id="promptTips" class="tips"></ul>
+        </div>
 
-    <!-- PANNELLO: SIMULAZIONE -->
-   <div class="chip">Preparati all’esame</div>
-<p class="small">Scegli i libri, il numero di domande (1–5) e rispondi per esteso. Riceverai un <strong>feedback costruttivo</strong> su contenuti, collegamenti tra libri, correzioni e suggerimenti.</p>
+        <!-- PANNELLO: SIMULAZIONE -->
+        <div class="content tab-panel is-hidden" data-panel="sim">
+          <div class="chip">Preparati all’esame</div>
+          <p class="small">
+            Scegli i libri, il numero di domande (1–5) e rispondi per esteso.
+            Riceverai un <strong>feedback costruttivo</strong> su contenuti, collegamenti tra libri, correzioni e suggerimenti.
+          </p>
 
-<!-- LIBRI (popolati via JS) -->
-<div id="booksAllWrap" style="display:grid;gap:6px">
-  <label class="small">Libri (puoi selezionare anche tutti)</label>
-  <!-- Qui JS inserirà i checkbox divisi per disciplina -->
-</div>
+          <!-- LIBRI (popolati via JS) -->
+          <div id="booksAllWrap" style="display:grid;gap:6px">
+            <label class="small">Libri (puoi selezionare anche tutti)</label>
+          </div>
 
-<!-- NUMERO DOMANDE: 1..5 -->
-<div style="margin-top:10px">
-  <label class="small">Numero di domande</label>
-  <select id="qCount" class="select" style="width:100%">
-    <option value="1">1 domanda</option>
-    <option value="2">2 domande</option>
-    <option value="3">3 domande</option>
-    <option value="4">4 domande</option>
-    <option value="5">5 domande</option>
-  </select>
-</div>
+          <!-- NUMERO DOMANDE: 1..5 -->
+          <div style="margin-top:10px">
+            <label class="small">Numero di domande</label>
+            <select id="qCount" class="select" style="width:100%">
+              <option value="1">1 domanda</option>
+              <option value="2">2 domande</option>
+              <option value="3">3 domande</option>
+              <option value="4">4 domande</option>
+              <option value="5">5 domande</option>
+            </select>
+          </div>
 
-<!-- COMANDI -->
-<button id="examStartBtn" class="btn" style="width:100%;margin-top:12px">Avvia simulazione</button>
+          <!-- COMANDI -->
+          <button id="examStartBtn" class="btn" style="width:100%;margin-top:12px">Avvia simulazione</button>
 
-<!-- AREA EROGAZIONE -->
-<div id="examPane" style="margin-top:14px;display:none">
-  <div class="chip">Domanda <span id="examProg">1/1</span></div>
-  <div id="examQuestion" style="margin:10px 0"></div>
+          <!-- AREA EROGAZIONE -->
+          <div id="examPane" style="margin-top:14px;display:none">
+            <div class="chip">Domanda <span id="examProg">1/1</span></div>
+            <div id="examQuestion" style="margin:10px 0"></div>
 
-  <!-- Risposta estesa dello studente -->
-  <label class="small" for="studentAnswer">Risposta dello studente</label>
-  <textarea id="studentAnswer" class="input" rows="6" placeholder="Scrivi qui la tua risposta..."></textarea>
+            <label class="small" for="studentAnswer">Risposta dello studente</label>
+            <textarea id="studentAnswer" class="input" rows="6" placeholder="Scrivi qui la tua risposta..."></textarea>
 
-  <div style="display:flex;gap:8px;margin-top:10px">
-    <button id="confirmAnswerBtn" class="btn">Conferma risposta</button>
-    <button id="nextBtn" class="btn secondary" disabled>Prossima domanda</button>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button id="confirmAnswerBtn" class="btn">Conferma risposta</button>
+              <button id="nextBtn" class="btn secondary" disabled>Prossima domanda</button>
+            </div>
+
+            <div id="evalFeedback" class="small" style="margin-top:12px;display:none"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span class="small">© <span id="year"></span> – Chatbot del corso • n8n + Nginx</span>
+    </footer>
   </div>
-
-  <!-- Feedback dell'agente -->
-  <div id="evalFeedback" class="small" style="margin-top:12px;display:none"></div>
-</div>
-
 
   <script>
     /* ---------- ELEMENTI & INIT ---------- */
@@ -354,7 +351,6 @@
     const sendBtn = document.getElementById('sendBtn');
     const micBtn = document.getElementById('micBtn');
     const loader = document.getElementById('loader');
-    const startExamBtn = document.getElementById('startExamBtn');
 
     // Immagini loghi
     document.getElementById('labLogo').src = CONFIG.labLogoUrl;
@@ -379,184 +375,152 @@
     }
     themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
     themeSelect.addEventListener('change', e => applyTheme(e.target.value));
+
     // --- Gestione Tabs ---
-document.querySelectorAll('.tab').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    // disattiva tutti
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('is-active'));
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('is-hidden'));
-
-    // attiva quello cliccato
-    btn.classList.add('is-active');
-    const panel = document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`);
-    if(panel) panel.classList.remove('is-hidden');
-  });
-});
-    // --- Catalogo libri per simulazione ---
-const BOOKS_CATALOG = {
-  "Metodologia della ricerca educativa e didattica": [
-    { id:"met-1", titolo:"Libro A", codice:"MET1" },
-    { id:"met-2", titolo:"Libro B", codice:"MET2" },
-    { id:"met-3", titolo:"Libro C", codice:"MET3" }
-  ],
-  "Teorie e metodi di valutazione e progettazione scolastica": [
-    { id:"val-1", titolo:"Libro D", codice:"VAL1" },
-    { id:"val-2", titolo:"Libro E", codice:"VAL2" },
-    { id:"val-3", titolo:"Libro F", codice:"VAL3" }
-  ]
-};
-
-// Rende i checkbox dei libri dentro #booksAllWrap
-function renderBooksAll(){
-  const wrap = document.getElementById('booksAllWrap');
-  if(!wrap) return; // nel caso la scheda non sia presente
-  wrap.innerHTML = '<label class="small">Libri (puoi selezionare anche tutti)</label>';
-  Object.keys(BOOKS_CATALOG).forEach(disciplina=>{
-    const title = document.createElement('div');
-    title.style.fontWeight='600';
-    title.style.marginTop='6px';
-    title.textContent = disciplina;
-    wrap.appendChild(title);
-
-    BOOKS_CATALOG[disciplina].forEach(libro=>{
-      const row = document.createElement('label');
-      row.style.display='flex';
-      row.style.alignItems='center';
-      row.style.gap='8px';
-      row.style.margin='4px 0';
-      row.innerHTML = `<input type="checkbox" value="${libro.codice}"> ${libro.titolo}`;
-      wrap.appendChild(row);
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('is-active'));
+        document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('is-hidden'));
+        btn.classList.add('is-active');
+        const panel = document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`);
+        if(panel) panel.classList.remove('is-hidden');
+      });
     });
-  });
-}
-renderBooksAll();
-// --- Logica simulazione esame ---
-const examStartBtn = document.getElementById('examStartBtn');
-const examPane = document.getElementById('examPane');
-const examQuestion = document.getElementById('examQuestion');
-const studentAnswer = document.getElementById('studentAnswer');
-const confirmAnswerBtn = document.getElementById('confirmAnswerBtn');
-const nextBtn = document.getElementById('nextBtn');
-const evalFeedback = document.getElementById('evalFeedback');
-const examProg = document.getElementById('examProg');
-const qCountSelect = document.getElementById('qCount');
 
-let examState = { total:0, index:0, books:[], questions:[], current:null };
-
-// Avvio simulazione
-examStartBtn.addEventListener('click', async ()=>{
-  // libri selezionati
-  const books = Array.from(document.querySelectorAll('#booksAllWrap input[type="checkbox"]:checked')).map(i=>i.value);
-  if(books.length===0){ alert("Seleziona almeno un libro."); return; }
-
-  // numero domande
-  const total = Number(qCountSelect.value||1);
-
-  // reset stato
-  examState = { total, index:0, books, questions:[], current:null };
-  
-  // per ora domanda fittizia: in futuro n8n fornirà la lista
-  examState.questions = Array.from({length:total}).map((_,i)=>({
-    id:`Q${i+1}`,
-    prompt:`[Domanda ${i+1}] Testo della domanda dal set di libri selezionati (${books.join(", ")})`
-  }));
-
-  // mostra prima domanda
-  showNextQuestion();
-});
-
-// Mostra domanda corrente
-function showNextQuestion(){
-  examState.index++;
-  if(examState.index > examState.total){
-    examPane.style.display='none';
-    addAssistantMessage("✅ Simulazione completata.");
-    return;
-  }
-  examState.current = examState.questions[examState.index-1];
-  examProg.textContent = `${examState.index}/${examState.total}`;
-  examQuestion.textContent = examState.current.prompt;
-  studentAnswer.value = "";
-  studentAnswer.disabled = false;
-  confirmAnswerBtn.disabled = false;
-  nextBtn.disabled = true;
-  evalFeedback.style.display = "none";
-  examPane.style.display='block';
-}
-
-// Conferma risposta
-confirmAnswerBtn.addEventListener('click', async ()=>{
-  const answer = studentAnswer.value.trim();
-  if(!answer){ alert("Scrivi una risposta."); return; }
-
-  confirmAnswerBtn.disabled = true;
-  studentAnswer.disabled = true;
-  setLoading(true);
-
-  try{
-    const payload = {
-      type:"exam_answer",
-      sessionId,
-      questionId: examState.current.id,
-      userAnswer: answer,
-      books: examState.books,
-      expectedFeedback: "Fornisci un feedback costruttivo valutando i contenuti, i collegamenti tra i libri, evidenzia errori evidenti e suggerisci cosa approfondire."
+    // --- Catalogo libri per simulazione ---
+    const BOOKS_CATALOG = {
+      "Metodologia della ricerca educativa e didattica": [
+        { id:"met-1", titolo:"Libro A", codice:"MET1" },
+        { id:"met-2", titolo:"Libro B", codice:"MET2" },
+        { id:"met-3", titolo:"Libro C", codice:"MET3" }
+      ],
+      "Teorie e metodi di valutazione e progettazione scolastica": [
+        { id:"val-1", titolo:"Libro D", codice:"VAL1" },
+        { id:"val-2", titolo:"Libro E", codice:"VAL2" },
+        { id:"val-3", titolo:"Libro F", codice:"VAL3" }
+      ]
     };
 
-    const res = await fetch(CONFIG.n8nWebhookUrl, {
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify(payload)
+    function renderBooksAll(){
+      const wrap = document.getElementById('booksAllWrap');
+      if(!wrap) return;
+      wrap.innerHTML = '<label class="small">Libri (puoi selezionare anche tutti)</label>';
+      Object.keys(BOOKS_CATALOG).forEach(disciplina=>{
+        const title = document.createElement('div');
+        title.style.fontWeight='600';
+        title.style.marginTop='6px';
+        title.textContent = disciplina;
+        wrap.appendChild(title);
+
+        BOOKS_CATALOG[disciplina].forEach(libro=>{
+          const row = document.createElement('label');
+          row.style.display='flex';
+          row.style.alignItems='center';
+          row.style.gap='8px';
+          row.style.margin='4px 0';
+          row.innerHTML = `<input type="checkbox" value="${libro.codice}"> ${libro.titolo}`;
+          wrap.appendChild(row);
+        });
+      });
+    }
+    renderBooksAll();
+
+    // --- Logica simulazione esame ---
+    const examStartBtn = document.getElementById('examStartBtn');
+    const examPane = document.getElementById('examPane');
+    const examQuestion = document.getElementById('examQuestion');
+    const studentAnswer = document.getElementById('studentAnswer');
+    const confirmAnswerBtn = document.getElementById('confirmAnswerBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const evalFeedback = document.getElementById('evalFeedback');
+    const examProg = document.getElementById('examProg');
+    const qCountSelect = document.getElementById('qCount');
+
+    let examState = { total:0, index:0, books:[], questions:[], current:null };
+
+    examStartBtn.addEventListener('click', async ()=>{
+      const books = Array.from(document.querySelectorAll('#booksAllWrap input[type="checkbox"]:checked')).map(i=>i.value);
+      if(books.length===0){ alert("Seleziona almeno un libro."); return; }
+      const total = Number(qCountSelect.value||1);
+
+      examState = { total, index:0, books, questions:[], current:null };
+      examState.questions = Array.from({length:total}).map((_,i)=>({
+        id:`Q${i+1}`,
+        prompt:`[Domanda ${i+1}] Testo della domanda dal set di libri selezionati (${books.join(", ")})`
+      }));
+      showNextQuestion();
     });
-    const data = await res.json();
 
-    evalFeedback.style.display="block";
-    evalFeedback.textContent = data.feedback || "⚠️ Nessun feedback ricevuto.";
-    nextBtn.disabled = false;
-  }catch(e){
-    evalFeedback.style.display="block";
-    evalFeedback.textContent = "Errore durante la valutazione.";
-  }finally{
-    setLoading(false);
-  }
-});
+    function showNextQuestion(){
+      examState.index++;
+      if(examState.index > examState.total){
+        examPane.style.display='none';
+        addAssistantMessage("✅ Simulazione completata.");
+        return;
+      }
+      examState.current = examState.questions[examState.index-1];
+      examProg.textContent = `${examState.index}/${examState.total}`;
+      examQuestion.textContent = examState.current.prompt;
+      studentAnswer.value = "";
+      studentAnswer.disabled = false;
+      confirmAnswerBtn.disabled = false;
+      nextBtn.disabled = true;
+      evalFeedback.style.display = "none";
+      examPane.style.display='block';
+    }
 
-// Passa alla prossima domanda
-nextBtn.addEventListener('click', ()=>{
-  showNextQuestion();
-});
+    confirmAnswerBtn.addEventListener('click', async ()=>{
+      const answer = studentAnswer.value.trim();
+      if(!answer){ alert("Scrivi una risposta."); return; }
+      confirmAnswerBtn.disabled = true;
+      studentAnswer.disabled = true;
+      setLoading(true);
+      try{
+        const payload = {
+          type:"exam_answer",
+          sessionId,
+          questionId: examState.current.id,
+          userAnswer: answer,
+          books: examState.books,
+          expectedFeedback: "Fornisci un feedback costruttivo valutando i contenuti, i collegamenti tra i libri, evidenzia errori evidenti e suggerisci cosa approfondire."
+        };
+        const res = await fetch(CONFIG.n8nWebhookUrl, {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        evalFeedback.style.display="block";
+        evalFeedback.textContent = data.feedback || "⚠️ Nessun feedback ricevuto.";
+        nextBtn.disabled = false;
+      }catch(e){
+        evalFeedback.style.display="block";
+        evalFeedback.textContent = "Errore durante la valutazione.";
+      }finally{
+        setLoading(false);
+      }
+    });
+
+    nextBtn.addEventListener('click', ()=>{ showNextQuestion(); });
 
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
 
     /* ---------- RENDER MESSAGGI ---------- */
     function addAssistantMessage(text, {system=false}={}){
-      const row = document.createElement('div');
-      row.className = 'msg-row';
-
-      const avatar = document.createElement('img');
-      avatar.className = 'avatar';
-      avatar.src = CONFIG.botAvatarUrl;
-      avatar.alt = 'Bot';
-
-      const msg = document.createElement('div');
-      msg.className = 'msg assistant';
+      const row = document.createElement('div'); row.className = 'msg-row';
+      const avatar = document.createElement('img'); avatar.className = 'avatar'; avatar.src = CONFIG.botAvatarUrl; avatar.alt = 'Bot';
+      const msg = document.createElement('div'); msg.className = 'msg assistant';
       const who = "Lab Balda Bot";
       msg.innerHTML = `<span class="role">${who}</span>` + formatAnswer(text);
-
       if(!system) msg.appendChild(renderFeedback(genId()));
-
-      row.appendChild(avatar);
-      row.appendChild(msg);
-      chatLog.appendChild(row);
+      row.appendChild(avatar); row.appendChild(msg); chatLog.appendChild(row);
       chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function addUserMessage(text){
-      const msg = document.createElement('div');
-      msg.className = 'msg user';
+      const msg = document.createElement('div'); msg.className = 'msg user';
       msg.innerHTML = `<span class="role">Tu</span>` + sanitizeBasic(text);
-      chatLog.appendChild(msg);
-      chatLog.scrollTop = chatLog.scrollHeight;
+      chatLog.appendChild(msg); chatLog.scrollTop = chatLog.scrollHeight;
     }
 
     function renderFeedback(messageId){
@@ -626,7 +590,7 @@ nextBtn.addEventListener('click', ()=>{
       return true;
     }
 
-    /* ---------- HANDLERS ---------- */
+    /* ---------- HANDLERS CHAT ---------- */
     async function handleSend(){
       const text = inputEl.value.trim(); if(!text) return;
       addUserMessage(text); inputEl.value = '';
@@ -634,19 +598,6 @@ nextBtn.addEventListener('click', ()=>{
       catch(err){ addAssistantMessage(`⚠️ Errore durante il recupero della risposta. Dettagli: <code>${escapeHtml(err.message)}</code>`); }
       finally{ setLoading(false); }
     }
-
-    // “Preparati all’esame”: per ora invia un comando speciale; collegheremo l’agente in n8n
-    startExamBtn.addEventListener('click', ()=>{
-      const cmd = '/esame start';
-      addUserMessage(cmd);
-      handleSendInternal(cmd);
-    });
-    async function handleSendInternal(text){
-      try{ setLoading(true); const reply = await sendToN8N(text); addAssistantMessage(reply); }
-      catch(err){ addAssistantMessage(`⚠️ Errore: <code>${escapeHtml(err.message)}</code>`); }
-      finally{ setLoading(false); }
-    }
-
     sendBtn.addEventListener('click', handleSend);
     inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
 
@@ -676,13 +627,13 @@ nextBtn.addEventListener('click', ()=>{
     }
     function mdToHtml(s){
       let out = escapeHtml(String(s));
-      out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>'); // heading
-      out = out.replace(/(\*\*|__)(.+?)\1/g, '<strong>$2</strong>');        // bold
-      out = out.replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>'); // italic *
-      out = out.replace(/(^|[^_])_(?!\s)([^_]+?)_(?!_)/g, '$1<em>$2</em>');    // italic _
-      out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');                   // inline code
-      out = out.replace(/^[*-]\s+/gm, '• ');                                 // bullets
-      out = out.replace(/\n/g, '<br/>');                                     // line breaks
+      out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>');
+      out = out.replace(/(\*\*|__)(.+?)\1/g, '<strong>$2</strong>');
+      out = out.replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>');
+      out = out.replace(/(^|[^_])_(?!\s)([^_]+?)_(?!_)/g, '$1<em>$2</em>');
+      out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');
+      out = out.replace(/^[*-]\s+/gm, '• ');
+      out = out.replace(/\n/g, '<br/>');
       return out;
     }
     function sanitizeBasic(str){ return escapeHtml(String(str)).replace(/\n/g,'<br/>'); }
