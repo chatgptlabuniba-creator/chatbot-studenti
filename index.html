@@ -9,17 +9,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#ffffff; --bg-soft:#f5f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --primary:#2563eb; --primary-contrast:#ffffff; --border:#e5e7eb; --user-bubble:#e2e8f0; --assistant-bubble:#eef2ff; --shadow:0 10px 30px rgba(2,6,23,.08); --radius:18px; }
-    [data-theme="accademia"]{ --bg:#f7faff; --bg-soft:#eef5ff; --card:#ffffff; --text:#0b1220; --muted:#475569; --primary:#1d4ed8; --primary-contrast:#ffffff; --border:#dbe3f8; --user-bubble:#e9eefc; --assistant-bubble:#e6f0ff; --shadow:0 10px 30px rgba(16,37,84,.1); }
-    [data-theme="tramonto"]{ --bg:#fff7f6; --bg-soft:#ffecea; --card:#ffffff; --text:#231f20; --muted:#5b5555; --primary:#ef4444; --primary-contrast:#ffffff; --border:#ffd5cf; --user-bubble:#ffe1dc; --assistant-bubble:#fff0ee; --shadow:0 10px 30px rgba(190,24,93,.1); }
-    [data-theme="bosco"]{ --bg:#f6fff9; --bg-soft:#e8f7ee; --card:#ffffff; --text:#0f1e16; --muted:#3f5d4c; --primary:#16a34a; --primary-contrast:#ffffff; --border:#cfe9da; --user-bubble:#dff5e7; --assistant-bubble:#eefaf3; --shadow:0 10px 30px rgba(4,120,87,.1); }
-    [data-theme="scuro"]{ --bg:#0b1220; --bg-soft:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#94a3b8; --primary:#60a5fa; --primary-contrast:#0b1220; --border:#1f2937; --user-bubble:#1f2937; --assistant-bubble:#0f172a; --shadow:0 12px 32px rgba(0,0,0,.35); }
+    :root{--bg:#ffffff;--bg-soft:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#475569;--primary:#2563eb;--primary-contrast:#ffffff;--border:#e5e7eb;--user-bubble:#e2e8f0;--assistant-bubble:#eef2ff;--shadow:0 10px 30px rgba(2,6,23,.08);--radius:18px;}
+    [data-theme="accademia"]{--bg:#f7faff;--bg-soft:#eef5ff;--card:#ffffff;--text:#0b1220;--muted:#475569;--primary:#1d4ed8;--primary-contrast:#ffffff;--border:#dbe3f8;--user-bubble:#e9eefc;--assistant-bubble:#e6f0ff;--shadow:0 10px 30px rgba(16,37,84,.1);}
+    [data-theme="tramonto"]{--bg:#fff7f6;--bg-soft:#ffecea;--card:#ffffff;--text:#231f20;--muted:#5b5555;--primary:#ef4444;--primary-contrast:#ffffff;--border:#ffd5cf;--user-bubble:#ffe1dc;--assistant-bubble:#fff0ee;--shadow:0 10px 30px rgba(190,24,93,.1);}
+    [data-theme="bosco"]{--bg:#f6fff9;--bg-soft:#e8f7ee;--card:#ffffff;--text:#0f1e16;--muted:#3f5d4c;--primary:#16a34a;--primary-contrast:#ffffff;--border:#cfe9da;--user-bubble:#dff5e7;--assistant-bubble:#eefaf3;--shadow:0 10px 30px rgba(4,120,87,.1);}
+    [data-theme="scuro"]{--bg:#0b1220;--bg-soft:#0f172a;--card:#111827;--text:#e5e7eb;--muted:#94a3b8;--primary:#60a5fa;--primary-contrast:#0b1220;--border:#1f2937;--user-bubble:#1f2937;--assistant-bubble:#0f172a;--shadow:0 12px 32px rgba(0,0,0,.35);}
 
     *{box-sizing:border-box} html,body{height:100%}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(1200px 600px at 85% -100px,var(--bg-soft),transparent 60%),radial-gradient(1000px 500px at -20% -40px,var(--bg-soft),transparent 60%),var(--bg);color:var(--text)}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:radial-gradient(1200px 600px at 85% -100px,var(--bg-soft),transparent 60%),
+                 radial-gradient(1000px 500px at -20% -40px,var(--bg-soft),transparent 60%),
+                 var(--bg);
+      color:var(--text)
+    }
     .container{max-width:1100px;margin:0 auto;padding:24px;display:grid;gap:20px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:100dvh}
 
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+    /* Header con spazio riservato ai loghi */
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      background:var(--card);padding:14px 16px; padding-right:180px;
+      border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);position:relative
+    }
     .brand{display:flex;align-items:center;gap:12px}
     .brand img{width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
     .brand .title{font-weight:700;letter-spacing:.2px}
@@ -27,8 +38,8 @@
     .controls{display:flex;gap:10px;align-items:center}
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
-    .logos{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:10px}
-    .logos img{height:36px;width:auto;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:4px}
+    .logos{position:absolute;right:16px;top:10px;display:flex;align-items:center;gap:16px}
+    .logos img{height:32px;max-width:140px;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:4px}
 
     .main{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
     @media(max-width:900px){.main{grid-template-columns:1fr}}
@@ -79,7 +90,7 @@
 </head>
 <body>
   <script>
-    // Se sei su GitHub Pages usa l'host n8n; se sei su n8n stesso usa same-origin (niente CORS)
+    // Base URL per n8n: se siamo su GitHub Pages usa host n8n, se siamo su n8n stesso usa same-origin
     const SAME_ORIGIN_BASE = '';
     const N8N_HOST = 'https://n8n.78.46.243.48.sslip.io';
     const ORIGIN_BASE = location.hostname.endsWith('github.io') ? N8N_HOST : SAME_ORIGIN_BASE;
@@ -87,14 +98,16 @@
     const CONFIG = {
       botName: "Lab Balda Bot",
       courseSubtitle: "Chatbot AI per studenti – Università",
-      logoUrl: "https://raw.githubusercontent.com/encharm/Font-Awesome-SVG-PNG/master/black/png/64/comments-o.png",
-      botAvatarUrl: "https://raw.githubusercontent.com/chrisrude/placeholder-avatars/main/avatar-bot.png",
+
+      // Immagini locali (servite da Nginx)
+      logoUrl: "/chatbot/assets/lab.png",       // logo header sinistra
+      botAvatarUrl: "/chatbot/assets/bot.jpeg", // avatar tondo del bot
+      labLogoUrl: "/chatbot/assets/lab.png",
+      uniLogoUrl: "/chatbot/assets/uni.png",
+
+      // Endpoints n8n
       n8nWebhookUrl: ORIGIN_BASE + "/webhook/chatbot",
       feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
-      logoUrl: "/chatbot/assets/lab.png",       // logo in alto a sinistra (puoi mettere /chatbot/assets/uni.png se preferisci)
-      botAvatarUrl: "/chatbot/assets/bot.jpeg", // avatar tondo del bot accanto alle risposte
-      labLogoUrl: "/chatbot/assets/lab.png",    // logo in alto a destra (lab)
-      uniLogoUrl: "/chatbot/assets/uni.png",    // logo in alto a destra (UNIBA)
 
       defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
       canDo: [
@@ -147,7 +160,7 @@
     </header>
 
     <section class="main">
-      <div class="chat-card">
+      <div class="chat-card" aria-live="polite">
         <div class="chat-log" id="chatLog"></div>
         <div class="loader" id="loader"><span class="dot"></span><span class="dot"></span><span class="dot"></span> L'assistente sta scrivendo…</div>
         <div class="composer">
@@ -164,13 +177,15 @@
         <div class="content">
           <div class="chip">Cosa può fare</div>
           <ul id="canDo" class="tips"></ul>
+
           <div class="chip">Cosa non può fare</div>
           <ul id="cannotDo" class="tips"></ul>
+
           <div class="chip">Mini-guida ai prompt</div>
           <ul id="promptTips" class="tips"></ul>
 
           <div class="chip">Preparati all’esame</div>
-          <p class="small">Simulazione Q&A guidata, una domanda alla volta. (Nel prossimo step abilitiamo la logica lato n8n)</p>
+          <p class="small">Simulazione Q&A guidata, una domanda alla volta. (Colleghiamo l’agente in n8n nel prossimo step)</p>
           <button id="startExamBtn" class="btn secondary" style="width:100%">Avvia simulazione</button>
 
           <p class="small" id="disclaimer" style="margin-top:12px"></p>
@@ -184,6 +199,7 @@
   </div>
 
   <script>
+    /* ---------- ELEMENTI & INIT ---------- */
     const chatLog = document.getElementById('chatLog');
     const inputEl = document.getElementById('input');
     const sendBtn = document.getElementById('sendBtn');
@@ -198,29 +214,43 @@
     document.getElementById('subtitle').textContent = CONFIG.courseSubtitle;
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    function listInto(id, arr){ const ul=document.getElementById(id); ul.innerHTML=''; arr.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); }
-    listInto('canDo', CONFIG.canDo); listInto('cannotDo', CONFIG.cannotDo); listInto('promptTips', CONFIG.promptTips);
+    function listInto(id, arr){
+      const ul=document.getElementById(id); ul.innerHTML='';
+      arr.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+    }
+    listInto('canDo', CONFIG.canDo);
+    listInto('cannotDo', CONFIG.cannotDo);
+    listInto('promptTips', CONFIG.promptTips);
     document.getElementById('disclaimer').textContent = CONFIG.disclaimer;
 
     const themeSelect = document.getElementById('themeSelect');
-    function applyTheme(theme){ if(theme){ document.body.setAttribute('data-theme', theme); } else { document.body.removeAttribute('data-theme'); } localStorage.setItem('chat_theme', theme || ''); }
+    function applyTheme(theme){
+      if(theme){ document.body.setAttribute('data-theme', theme); }
+      else { document.body.removeAttribute('data-theme'); }
+      localStorage.setItem('chat_theme', theme || '');
+    }
     themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
     themeSelect.addEventListener('change', e => applyTheme(e.target.value));
 
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
 
-    function addAssistantMessage(text){
+    /* ---------- RENDER MESSAGGI ---------- */
+    function addAssistantMessage(text, {system=false}={}){
       const row = document.createElement('div');
       row.className = 'msg-row';
+
       const avatar = document.createElement('img');
       avatar.className = 'avatar';
       avatar.src = CONFIG.botAvatarUrl;
       avatar.alt = 'Bot';
+
       const msg = document.createElement('div');
       msg.className = 'msg assistant';
       const who = CONFIG.botName;
-      msg.innerHTML = `<span class="role">${who}</span>` + sanitize(text);
-      msg.appendChild(renderFeedback(genId()));
+      msg.innerHTML = `<span class="role">${who}</span>` + formatAnswer(text);
+
+      if(!system) msg.appendChild(renderFeedback(genId()));
+
       row.appendChild(avatar);
       row.appendChild(msg);
       chatLog.appendChild(row);
@@ -230,7 +260,7 @@
     function addUserMessage(text){
       const msg = document.createElement('div');
       msg.className = 'msg user';
-      msg.innerHTML = `<span class="role">Tu</span>` + sanitize(text);
+      msg.innerHTML = `<span class="role">Tu</span>` + sanitizeBasic(text);
       chatLog.appendChild(msg);
       chatLog.scrollTop = chatLog.scrollHeight;
     }
@@ -262,17 +292,18 @@
 
     const sessionId = (()=>{ const key='chat_session_id'; const existing=localStorage.getItem(key); if(existing) return existing; const id=genId(); localStorage.setItem(key,id); return id; })();
 
-    async function withTimeout(promise, ms){ return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]); }
+    async function withTimeout(promise, ms){
+      return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]);
+    }
 
+    /* ---------- CHIAMATE n8n ---------- */
     async function sendToN8N(userText){
       const payload = { message: userText, sessionId };
       const res = await fetch(CONFIG.n8nWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
-        mode: 'cors',
-        cache: 'no-store',
-        credentials: 'omit',
+        mode: 'cors', cache: 'no-store', credentials: 'omit',
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const ct = res.headers.get('content-type') || '';
@@ -301,6 +332,7 @@
       return true;
     }
 
+    /* ---------- HANDLERS ---------- */
     async function handleSend(){
       const text = inputEl.value.trim(); if(!text) return;
       addUserMessage(text); inputEl.value = '';
@@ -309,16 +341,11 @@
       finally{ setLoading(false); }
     }
 
-    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s])); }
-    function sanitize(str){ return escapeHtml(String(str)).replace(/\n/g, '<br/>'); }
-
-    sendBtn.addEventListener('click', handleSend);
-    inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
-
-    // Pulsante "Preparati all’esame": invia un comando speciale (lo useremo dopo in n8n)
+    // “Preparati all’esame”: per ora invia un comando speciale; collegheremo l’agente in n8n
     startExamBtn.addEventListener('click', ()=>{
-      addUserMessage('/esame start');
-      handleSendInternal('/esame start');
+      const cmd = '/esame start';
+      addUserMessage(cmd);
+      handleSendInternal(cmd);
     });
     async function handleSendInternal(text){
       try{ setLoading(true); const reply = await sendToN8N(text); addAssistantMessage(reply); }
@@ -326,8 +353,59 @@
       finally{ setLoading(false); }
     }
 
-    // Messaggio di benvenuto
-    addAssistantMessage(CONFIG.welcome);
+    sendBtn.addEventListener('click', handleSend);
+    inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
+
+    // Input vocale (se supportato)
+    let recognition = null;
+    if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SR(); recognition.lang = 'it-IT'; recognition.interimResults = false; recognition.maxAlternatives = 1;
+      recognition.onresult = (event)=>{ const transcript = event.results[0][0].transcript; inputEl.value = (inputEl.value + ' ' + transcript).trim(); inputEl.focus(); };
+      recognition.onerror = ()=>{ micBtn.classList.remove('recording'); };
+      recognition.onend = ()=>{ micBtn.classList.remove('recording'); };
+      micBtn.addEventListener('click', ()=>{ if(micBtn.classList.contains('recording')){ recognition.stop(); return; } try { recognition.start(); micBtn.classList.add('recording'); } catch {} });
+    } else { micBtn.disabled = true; micBtn.title = 'Input vocale non supportato nel browser'; }
+
+    // Messaggio di benvenuto (senza feedback)
+    addAssistantMessage(CONFIG.welcome, {system:true});
+
+    /* ---------- FORMATTAZIONE RISPOSTE ---------- */
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s]));
+    }
+
+    // Converte markdown leggero in HTML: niente ## o ** visibili
+    function mdToHtml(s){
+      let out = escapeHtml(String(s));
+
+      // Headings (#, ##, ### ...) -> <strong>titolo</strong>
+      out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>');
+
+      // **bold** e __bold__ -> <strong>
+      out = out.replace(/(\*\*|__)(.+?)\1/g, '<strong>$2</strong>');
+
+      // *italic* e _italic_ (evita liste "* ")
+      out = out.replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>');
+      out = out.replace(/(^|[^_])_(?!\s)([^_]+?)_(?!_)/g, '$1<em>$2</em>');
+
+      // `code` inline -> <code>
+      out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');
+
+      // Righe elenco "- " o "* " -> bullet semplice
+      out = out.replace(/^[*-]\s+/gm, '• ');
+
+      // A capo
+      out = out.replace(/\n/g, '<br/>');
+      return out;
+    }
+
+    function sanitizeBasic(str){ // per messaggi utente: niente markdown
+      return escapeHtml(String(str)).replace(/\n/g,'<br/>');
+    }
+    function formatAnswer(str){ // per risposte assistant
+      return mdToHtml(str);
+    }
   </script>
 </body>
 </html>
