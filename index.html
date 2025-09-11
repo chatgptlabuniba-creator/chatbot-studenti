@@ -3,51 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chatbot del Corso – n8n</title>
+  <title>Lab Balda Bot – Il chatbot di IA per gli studenti di SFP</title>
   <meta name="description" content="Chatbot per studenti integrato con n8n, con guida all’uso e simulazione d’esame.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#ffffff;--bg-soft:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#475569;--primary:#2563eb;--primary-contrast:#ffffff;--border:#e5e7eb;--user-bubble:#e2e8f0;--assistant-bubble:#eef2ff;--shadow:0 10px 30px rgba(2,6,23,.08);--radius:18px;}
-    [data-theme="accademia"]{--bg:#f7faff;--bg-soft:#eef5ff;--card:#ffffff;--text:#0b1220;--muted:#475569;--primary:#1d4ed8;--primary-contrast:#ffffff;--border:#dbe3f8;--user-bubble:#e9eefc;--assistant-bubble:#e6f0ff;--shadow:0 10px 30px rgba(16,37,84,.1);}
+    :root{
+      --bg:#ffffff;--bg-soft:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#475569;
+      --primary:#2563eb;--primary-contrast:#ffffff;--border:#e5e7eb;
+      --user-bubble:#e2e8f0;--assistant-bubble:#eef2ff;--shadow:0 10px 30px rgba(2,6,23,.08);--radius:18px;
+      --maxw:1320px; /* ↑ più ampio */
+      --gutter:18px; /* margini laterali più piccoli */
+      --scrollbar:#cbd5e1; --scrollbar-hover:#94a3b8; --scrollbar-track:#f1f5f9;
+    }
+    [data-theme="accademia"]{--bg:#f7faff;--bg-soft:#eef5ff;--card:#ffffff;--text:#0b1220;--muted:#475569;--primary:#1d4ed8;--primary-contrast:#ffffff;--border:#dbe3f8;--user-bubble:#e9eefc;--assistant-bubble:#e6f0ff;--shadow:0 10px 30px rgba(16,37,84,.1);--scrollbar:#c7d2fe;--scrollbar-hover:#93c5fd;--scrollbar-track:#eef2ff;}
     [data-theme="tramonto"]{--bg:#fff7f6;--bg-soft:#ffecea;--card:#ffffff;--text:#231f20;--muted:#5b5555;--primary:#ef4444;--primary-contrast:#ffffff;--border:#ffd5cf;--user-bubble:#ffe1dc;--assistant-bubble:#fff0ee;--shadow:0 10px 30px rgba(190,24,93,.1);}
     [data-theme="bosco"]{--bg:#f6fff9;--bg-soft:#e8f7ee;--card:#ffffff;--text:#0f1e16;--muted:#3f5d4c;--primary:#16a34a;--primary-contrast:#ffffff;--border:#cfe9da;--user-bubble:#dff5e7;--assistant-bubble:#eefaf3;--shadow:0 10px 30px rgba(4,120,87,.1);}
-    [data-theme="scuro"]{--bg:#0b1220;--bg-soft:#0f172a;--card:#111827;--text:#e5e7eb;--muted:#94a3b8;--primary:#60a5fa;--primary-contrast:#0b1220;--border:#1f2937;--user-bubble:#1f2937;--assistant-bubble:#0f172a;--shadow:0 12px 32px rgba(0,0,0,.35);}
+    [data-theme="scuro"]{--bg:#0b1220;--bg-soft:#0f172a;--card:#111827;--text:#e5e7eb;--muted:#94a3b8;--primary:#60a5fa;--primary-contrast:#0b1220;--border:#1f2937;--user-bubble:#1f2937;--assistant-bubble:#0f172a;--shadow:0 12px 32px rgba(0,0,0,.35);--scrollbar:#374151;--scrollbar-hover:#4b5563;--scrollbar-track:#0f172a;}
 
     *{box-sizing:border-box} html,body{height:100%}
     body{
       margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
-      background:radial-gradient(1200px 600px at 85% -100px,var(--bg-soft),transparent 60%),
-                 radial-gradient(1000px 500px at -20% -40px,var(--bg-soft),transparent 60%),
-                 var(--bg);
+      background:
+        radial-gradient(1200px 600px at 85% -100px,var(--bg-soft),transparent 60%),
+        radial-gradient(1000px 500px at -20% -40px,var(--bg-soft),transparent 60%),
+        var(--bg);
       color:var(--text)
     }
-    .container{max-width:1100px;margin:0 auto;padding:24px;display:grid;gap:20px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:100dvh}
 
-    /* Header con spazio riservato ai loghi */
-    header{
-      display:flex;align-items:center;justify-content:space-between;gap:16px;
-      background:var(--card);padding:14px 16px; padding-right:180px;
-      border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);position:relative
+    /* ====== LAYOUT PIÙ LARGO ====== */
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:20px var(--gutter);
+      display:grid;gap:16px;
+      grid-template-columns:1fr;grid-template-rows:auto 1fr auto;
+      min-height:100dvh
     }
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand img{width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
-    .brand .title{font-weight:700;letter-spacing:.2px}
-    .brand .subtitle{color:var(--muted);font-size:14px}
-    .controls{display:flex;gap:10px;align-items:center}
+
+    /* ====== HEADER PULITO con loghi a destra ====== */
+    header{
+      display:grid;
+      grid-template-columns:auto 1fr auto; /* brand | spazio | loghi */
+      align-items:center; gap:16px;
+      background:var(--card);
+      padding:14px 16px;
+      border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    /* Infografica nera “IA” (sostituisce riquadro precedente) */
+    .ai-badge{
+      width:54px;height:54px;flex:0 0 54px;border-radius:14px;
+      background:#0b1220; display:grid;place-items:center;
+      box-shadow:inset 0 0 0 1px #111827;
+    }
+    .ai-badge svg{width:32px;height:32px;stroke:#fff}
+    .brand-text{line-height:1.1}
+    .brand-text .title{font-weight:800;letter-spacing:.2px;font-size:18px}
+    .brand-text .subtitle{color:var(--muted);font-size:14px;margin-top:2px}
+
+    /* Loghi LAB + UniBA, affiancati, proporzionati, senza sovrapposizioni */
+    .logos{display:flex;align-items:center;gap:14px}
+    .logos img{
+      height:32px; max-width:140px; object-fit:contain;
+      background:transparent; border:none; padding:0; border-radius:0;
+      filter:none; /* niente ombre/bordi invadenti */
+    }
+
+    /* Controlli (tema, stato) */
+    .controls{display:flex;gap:10px;align-items:center;justify-self:center}
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
-    .logos{position:absolute;right:16px;top:10px;display:flex;align-items:center;gap:16px}
-    .logos img{height:32px;max-width:140px;object-fit:contain;border-radius:8px;border:1px solid var(--border);background:var(--bg);padding:4px}
 
-    .main{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
-    @media(max-width:900px){.main{grid-template-columns:1fr}}
+    /* ====== MAIN ====== */
+    .main{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
+    @media(max-width:1000px){.main{grid-template-columns:1fr}}
 
-    .chat-card,.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:520px}
-    .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+    .chat-card,.info-card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+      display:flex;flex-direction:column;min-height:560px
+    }
 
-    /* Riga messaggio con avatar (solo assistant) */
+    /* Chat log scrollabile & composer fisso (sticky) */
+    .chat-wrap{position:relative;display:flex;flex-direction:column;min-height:0; /* per flex overflow */}
+    .chat-log{
+      padding:18px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth;
+    }
+    .composer{
+      position:sticky; bottom:0; z-index:1;
+      display:flex; gap:12px; padding:12px;
+      border-top:1px solid var(--border);
+      background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));
+      backdrop-filter:saturate(1.1);
+    }
+
+    /* Scrollbar personalizzata */
+    .chat-log::-webkit-scrollbar{width:12px}
+    .chat-log::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:12px}
+    .chat-log::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:12px;border:3px solid var(--scrollbar-track)}
+    .chat-log::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-hover)}
+    /* Frecce su/giù per lo scroll */
+    .scroll-ctrl{
+      position:absolute; right:6px; top:8px; display:flex; flex-direction:column; gap:6px;
+      pointer-events:none; /* i bottoni riabilitano i click */
+    }
+    .scroll-ctrl button{
+      pointer-events:auto;
+      width:28px;height:28px;border-radius:10px;border:1px solid var(--border);
+      background:var(--bg);cursor:pointer;font-weight:700;line-height:1;
+      box-shadow:0 2px 8px rgba(2,6,23,.06)
+    }
+
+    /* Messaggi */
     .msg-row{display:flex;align-items:flex-start;gap:10px}
     .avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);object-fit:cover;flex:0 0 36px}
     .msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.45;border:1px solid var(--border);box-shadow:0 2px 10px rgba(2,6,23,.04);position:relative}
@@ -64,8 +132,7 @@
     .fb-submit{background:var(--primary);color:var(--primary-contrast);border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
     .fb-cancel{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:10px;cursor:pointer}
 
-    .composer{display:flex;gap:12px;padding:12px;border-top:1px solid var(--border)}
-    .input{flex:1;resize:none;border:1px solid var(--border);border-radius:14px;padding:12px 12px;min-height:48px;font:inherit;background:var(--bg);color:var(--text)}
+    .input{flex:1;resize:none;border:1px solid var(--border);border-radius:14px;padding:12px 12px;min-height:48px;max-height:32dvh;font:inherit;background:var(--bg);color:var(--text)}
     .buttons{display:flex;gap:8px}
     .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--primary);color:var(--primary-contrast);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
     .btn.secondary{background:var(--bg);color:var(--text)}
@@ -90,18 +157,18 @@
 </head>
 <body>
   <script>
-    // Base URL per n8n: se siamo su GitHub Pages usa host n8n, se siamo su n8n stesso usa same-origin
+    // Base URL: GitHub Pages vs same-origin
     const SAME_ORIGIN_BASE = '';
     const N8N_HOST = 'https://n8n.78.46.243.48.sslip.io';
     const ORIGIN_BASE = location.hostname.endsWith('github.io') ? N8N_HOST : SAME_ORIGIN_BASE;
 
     const CONFIG = {
       botName: "Lab Balda Bot",
-      courseSubtitle: "Chatbot AI per studenti – Università",
+      courseSubtitle: "Il chatbot di IA per gli studenti di SFP", // <- testo nuovo
 
-      // Immagini locali (servite da Nginx)
-      logoUrl: "/chatbot/assets/lab.png",       // logo header sinistra
-      botAvatarUrl: "/chatbot/assets/bot.jpeg", // avatar tondo del bot
+      // Immagini locali
+      logoUrl: "/chatbot/assets/lab.png",       // (non più mostrato in header; lasciato per retro-compatibilità)
+      botAvatarUrl: "/chatbot/assets/bot.jpeg",
       labLogoUrl: "/chatbot/assets/lab.png",
       uniLogoUrl: "/chatbot/assets/uni.png",
 
@@ -134,14 +201,23 @@
 
   <div class="container" id="app">
     <header>
+      <!-- BRAND con infografica nera -->
       <div class="brand">
-        <img id="logo" alt="Logo bot" />
-        <div>
-          <div class="title" id="title"></div>
-          <div class="subtitle" id="subtitle"></div>
+        <div class="ai-badge" aria-hidden="true">
+          <!-- semplice icona “cervello/circuito” in SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3a3 3 0 0 0-3 3v3H5a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h1v3a3 3 0 0 0 3 3h1"/>
+            <path d="M15 3a3 3 0 0 1 3 3v3h1a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-1v3a3 3 0 0 1-3 3h-1"/>
+            <path d="M12 6v12M12 6h2M12 10h2M12 14h2M12 18h2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="title">Lab Balda Bot</div>
+          <div class="subtitle">Il chatbot di IA per gli studenti di SFP</div>
         </div>
       </div>
 
+      <!-- Controlli -->
       <div class="controls">
         <span class="pill small">n8n-ready</span>
         <select id="themeSelect" class="select" title="Tema">
@@ -153,21 +229,32 @@
         </select>
       </div>
 
-      <div class="logos">
-        <img id="labLogo" alt="Laboratorio di Pedagogia Sperimentale e Multimedia" />
-        <img id="uniLogo" alt="Università" />
+      <!-- Loghi affiancati (LAB + UniBA) -->
+      <div class="logos" aria-label="Loghi istituzionali">
+        <img id="labLogo" alt="Laboratorio" />
+        <img id="uniLogo" alt="Università degli Studi di Bari" />
       </div>
     </header>
 
     <section class="main">
       <div class="chat-card" aria-live="polite">
-        <div class="chat-log" id="chatLog"></div>
-        <div class="loader" id="loader"><span class="dot"></span><span class="dot"></span><span class="dot"></span> L'assistente sta scrivendo…</div>
-        <div class="composer">
-          <textarea id="input" class="input" placeholder="Scrivi qui… (Invio per inviare, Shift+Invio per andare a capo)"></textarea>
-          <div class="buttons">
-            <button id="micBtn" class="btn secondary" title="Dettatura vocale">🎤</button>
-            <button id="sendBtn" class="btn" title="Invia">Invia ⮕</button>
+        <div class="chat-wrap">
+          <!-- frecce di scorrimento -->
+          <div class="scroll-ctrl" aria-hidden="true">
+            <button id="scrollUp" title="Scorri su">▲</button>
+            <button id="scrollDown" title="Scorri giù">▼</button>
+          </div>
+
+          <div class="chat-log" id="chatLog"></div>
+          <div class="loader" id="loader"><span class="dot"></span><span class="dot"></span><span class="dot"></span> L'assistente sta scrivendo…</div>
+
+          <!-- Composer fisso -->
+          <div class="composer">
+            <textarea id="input" class="input" placeholder="Scrivi qui… (Invio per inviare, Shift+Invio per andare a capo)"></textarea>
+            <div class="buttons">
+              <button id="micBtn" class="btn secondary" title="Dettatura vocale">🎤</button>
+              <button id="sendBtn" class="btn" title="Invia">Invia ⮕</button>
+            </div>
           </div>
         </div>
       </div>
@@ -207,11 +294,10 @@
     const loader = document.getElementById('loader');
     const startExamBtn = document.getElementById('startExamBtn');
 
-    document.getElementById('logo').src = CONFIG.logoUrl;
+    // Immagini loghi
     document.getElementById('labLogo').src = CONFIG.labLogoUrl;
     document.getElementById('uniLogo').src = CONFIG.uniLogoUrl;
-    document.getElementById('title').textContent = CONFIG.botName;
-    document.getElementById('subtitle').textContent = CONFIG.courseSubtitle;
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
     function listInto(id, arr){
@@ -246,7 +332,7 @@
 
       const msg = document.createElement('div');
       msg.className = 'msg assistant';
-      const who = CONFIG.botName;
+      const who = "Lab Balda Bot";
       msg.innerHTML = `<span class="role">${who}</span>` + formatAnswer(text);
 
       if(!system) msg.appendChild(renderFeedback(genId()));
@@ -356,6 +442,12 @@
     sendBtn.addEventListener('click', handleSend);
     inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
 
+    // Frecce di scorrimento per la chat
+    const btnUp = document.getElementById('scrollUp');
+    const btnDown = document.getElementById('scrollDown');
+    btnUp.addEventListener('click', ()=> chatLog.scrollBy({ top: -220, behavior: 'smooth' }));
+    btnDown.addEventListener('click', ()=> chatLog.scrollBy({ top: 220, behavior: 'smooth' }));
+
     // Input vocale (se supportato)
     let recognition = null;
     if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
@@ -374,38 +466,19 @@
     function escapeHtml(str){
       return String(str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s]));
     }
-
-    // Converte markdown leggero in HTML: niente ## o ** visibili
     function mdToHtml(s){
       let out = escapeHtml(String(s));
-
-      // Headings (#, ##, ### ...) -> <strong>titolo</strong>
-      out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>');
-
-      // **bold** e __bold__ -> <strong>
-      out = out.replace(/(\*\*|__)(.+?)\1/g, '<strong>$2</strong>');
-
-      // *italic* e _italic_ (evita liste "* ")
-      out = out.replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>');
-      out = out.replace(/(^|[^_])_(?!\s)([^_]+?)_(?!_)/g, '$1<em>$2</em>');
-
-      // `code` inline -> <code>
-      out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');
-
-      // Righe elenco "- " o "* " -> bullet semplice
-      out = out.replace(/^[*-]\s+/gm, '• ');
-
-      // A capo
-      out = out.replace(/\n/g, '<br/>');
+      out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>'); // heading
+      out = out.replace(/(\*\*|__)(.+?)\1/g, '<strong>$2</strong>');        // bold
+      out = out.replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>'); // italic *
+      out = out.replace(/(^|[^_])_(?!\s)([^_]+?)_(?!_)/g, '$1<em>$2</em>');    // italic _
+      out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');                   // inline code
+      out = out.replace(/^[*-]\s+/gm, '• ');                                 // bullets
+      out = out.replace(/\n/g, '<br/>');                                     // line breaks
       return out;
     }
-
-    function sanitizeBasic(str){ // per messaggi utente: niente markdown
-      return escapeHtml(String(str)).replace(/\n/g,'<br/>');
-    }
-    function formatAnswer(str){ // per risposte assistant
-      return mdToHtml(str);
-    }
+    function sanitizeBasic(str){ return escapeHtml(String(str)).replace(/\n/g,'<br/>'); }
+    function formatAnswer(str){ return mdToHtml(str); }
   </script>
 </body>
 </html>
