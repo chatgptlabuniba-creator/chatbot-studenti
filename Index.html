@@ -392,7 +392,45 @@ document.querySelectorAll('.tab').forEach(btn=>{
     if(panel) panel.classList.remove('is-hidden');
   });
 });
-    
+    // --- Catalogo libri per simulazione ---
+const BOOKS_CATALOG = {
+  "Metodologia della ricerca educativa e didattica": [
+    { id:"met-1", titolo:"Libro A", codice:"MET1" },
+    { id:"met-2", titolo:"Libro B", codice:"MET2" },
+    { id:"met-3", titolo:"Libro C", codice:"MET3" }
+  ],
+  "Teorie e metodi di valutazione e progettazione scolastica": [
+    { id:"val-1", titolo:"Libro D", codice:"VAL1" },
+    { id:"val-2", titolo:"Libro E", codice:"VAL2" },
+    { id:"val-3", titolo:"Libro F", codice:"VAL3" }
+  ]
+};
+
+// Rende i checkbox dei libri dentro #booksAllWrap
+function renderBooksAll(){
+  const wrap = document.getElementById('booksAllWrap');
+  if(!wrap) return; // nel caso la scheda non sia presente
+  wrap.innerHTML = '<label class="small">Libri (puoi selezionare anche tutti)</label>';
+  Object.keys(BOOKS_CATALOG).forEach(disciplina=>{
+    const title = document.createElement('div');
+    title.style.fontWeight='600';
+    title.style.marginTop='6px';
+    title.textContent = disciplina;
+    wrap.appendChild(title);
+
+    BOOKS_CATALOG[disciplina].forEach(libro=>{
+      const row = document.createElement('label');
+      row.style.display='flex';
+      row.style.alignItems='center';
+      row.style.gap='8px';
+      row.style.margin='4px 0';
+      row.innerHTML = `<input type="checkbox" value="${libro.codice}"> ${libro.titolo}`;
+      wrap.appendChild(row);
+    });
+  });
+}
+renderBooksAll();
+
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
 
     /* ---------- RENDER MESSAGGI ---------- */
