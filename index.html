@@ -277,24 +277,41 @@
       </div>
 
       <aside class="info-card">
-        <header><h3>Come usare il bot</h3></header>
-        <div class="content">
-          <div class="chip">Cosa può fare</div>
-          <ul id="canDo" class="tips"></ul>
+  <!-- NAV TAB -->
+  <header>
+    <nav class="tabs" role="tablist" aria-label="Sezioni">
+      <button class="tab is-active" data-tab="guida" role="tab" aria-selected="true">Guida</button>
+      <button class="tab" data-tab="prompt" role="tab" aria-selected="false">Prompt</button>
+      <button class="tab" data-tab="sim" role="tab" aria-selected="false">Simulazione</button>
+    </nav>
+  </header>
 
-          <div class="chip">Cosa non può fare</div>
-          <ul id="cannotDo" class="tips"></ul>
+  <!-- PANNELLO: GUIDA -->
+  <div class="content tab-panel" data-panel="guida">
+    <div class="chip">Cosa può fare</div>
+    <ul id="canDo" class="tips"></ul>
 
-          <div class="chip">Mini-guida ai prompt</div>
-          <ul id="promptTips" class="tips"></ul>
+    <div class="chip">Cosa non può fare</div>
+    <ul id="cannotDo" class="tips"></ul>
 
-          <div class="chip">Preparati all’esame</div>
-          <p class="small">Simulazione Q&A guidata, una domanda alla volta. (Colleghiamo l’agente in n8n nel prossimo step)</p>
-          <button id="startExamBtn" class="btn secondary" style="width:100%">Avvia simulazione</button>
+    <p class="small" id="disclaimer" style="margin-top:12px"></p>
+    </div>
 
-          <p class="small" id="disclaimer" style="margin-top:12px"></p>
-        </div>
-      </aside>
+    <!-- PANNELLO: PROMPT -->
+    <div class="content tab-panel is-hidden" data-panel="prompt">
+    <div class="chip">Mini-guida ai prompt</div>
+    <ul id="promptTips" class="tips"></ul>
+    </div>
+
+    <!-- PANNELLO: SIMULAZIONE -->
+    <div class="content tab-panel is-hidden" data-panel="sim">
+    <div class="chip">Preparati all’esame</div>
+    <p class="small">Simulazione Q&A guidata, una domanda alla volta.</p>
+
+    <!-- Per ora lasciamo il bottone originale; dopo aggiungeremo selezione discipline/libri -->
+    <button id="startExamBtn" class="btn secondary" style="width:100%">Avvia simulazione</button>
+    </div>
+    </aside>
     </section>
 
     <footer>
