@@ -304,20 +304,48 @@
     </div>
 
     <!-- PANNELLO: SIMULAZIONE -->
-    <div class="content tab-panel is-hidden" data-panel="sim">
-    <div class="chip">Preparati all’esame</div>
-    <p class="small">Simulazione Q&A guidata, una domanda alla volta.</p>
+   <div class="chip">Preparati all’esame</div>
+<p class="small">Scegli i libri, il numero di domande (1–5) e rispondi per esteso. Riceverai un <strong>feedback costruttivo</strong> su contenuti, collegamenti tra libri, correzioni e suggerimenti.</p>
 
-    <!-- Per ora lasciamo il bottone originale; dopo aggiungeremo selezione discipline/libri -->
-    <button id="startExamBtn" class="btn secondary" style="width:100%">Avvia simulazione</button>
-    </div>
-    </aside>
-    </section>
+<!-- LIBRI (popolati via JS) -->
+<div id="booksAllWrap" style="display:grid;gap:6px">
+  <label class="small">Libri (puoi selezionare anche tutti)</label>
+  <!-- Qui JS inserirà i checkbox divisi per disciplina -->
+</div>
 
-    <footer>
-      <span class="small">© <span id="year"></span> – Chatbot del corso • n8n + Nginx</span>
-    </footer>
+<!-- NUMERO DOMANDE: 1..5 -->
+<div style="margin-top:10px">
+  <label class="small">Numero di domande</label>
+  <select id="qCount" class="select" style="width:100%">
+    <option value="1">1 domanda</option>
+    <option value="2">2 domande</option>
+    <option value="3">3 domande</option>
+    <option value="4">4 domande</option>
+    <option value="5">5 domande</option>
+  </select>
+</div>
+
+<!-- COMANDI -->
+<button id="examStartBtn" class="btn" style="width:100%;margin-top:12px">Avvia simulazione</button>
+
+<!-- AREA EROGAZIONE -->
+<div id="examPane" style="margin-top:14px;display:none">
+  <div class="chip">Domanda <span id="examProg">1/1</span></div>
+  <div id="examQuestion" style="margin:10px 0"></div>
+
+  <!-- Risposta estesa dello studente -->
+  <label class="small" for="studentAnswer">Risposta dello studente</label>
+  <textarea id="studentAnswer" class="input" rows="6" placeholder="Scrivi qui la tua risposta..."></textarea>
+
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <button id="confirmAnswerBtn" class="btn">Conferma risposta</button>
+    <button id="nextBtn" class="btn secondary" disabled>Prossima domanda</button>
   </div>
+
+  <!-- Feedback dell'agente -->
+  <div id="evalFeedback" class="small" style="margin-top:12px;display:none"></div>
+</div>
+
 
   <script>
     /* ---------- ELEMENTI & INIT ---------- */
