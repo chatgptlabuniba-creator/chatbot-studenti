@@ -76,6 +76,23 @@
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
 
+    /* ====== TABS (schede colonna destra) ====== */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{
+  background:var(--bg);
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+  }
+  .tab.is-active{
+  background:var(--primary);
+  color:var(--primary-contrast);
+  border-color:var(--primary);
+  }
+  .tab-panel.is-hidden{display:none}
+    
     /* ====== MAIN ====== */
     .main{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
     @media(max-width:1000px){.main{grid-template-columns:1fr}}
