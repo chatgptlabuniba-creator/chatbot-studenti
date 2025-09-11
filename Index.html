@@ -13,8 +13,7 @@
       --bg:#ffffff;--bg-soft:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#475569;
       --primary:#2563eb;--primary-contrast:#ffffff;--border:#e5e7eb;
       --user-bubble:#e2e8f0;--assistant-bubble:#eef2ff;--shadow:0 10px 30px rgba(2,6,23,.08);--radius:18px;
-      --maxw:1320px; /* ↑ più ampio */
-      --gutter:18px; /* margini laterali più piccoli */
+      --maxw:1320px; --gutter:18px;
       --scrollbar:#cbd5e1; --scrollbar-hover:#94a3b8; --scrollbar-track:#f1f5f9;
     }
     [data-theme="accademia"]{--bg:#f7faff;--bg-soft:#eef5ff;--card:#ffffff;--text:#0b1220;--muted:#475569;--primary:#1d4ed8;--primary-contrast:#ffffff;--border:#dbe3f8;--user-bubble:#e9eefc;--assistant-bubble:#e6f0ff;--shadow:0 10px 30px rgba(16,37,84,.1);--scrollbar:#c7d2fe;--scrollbar-hover:#93c5fd;--scrollbar-track:#eef2ff;}
@@ -32,7 +31,7 @@
       color:var(--text)
     }
 
-    /* ====== LAYOUT PIÙ LARGO ====== */
+    /* ====== LAYOUT ====== */
     .container{
       max-width:var(--maxw);
       margin:0 auto;
@@ -42,7 +41,7 @@
       min-height:100dvh
     }
 
-    /* ====== HEADER con loghi a destra ====== */
+    /* ====== HEADER ====== */
     header{
       display:grid;
       grid-template-columns:auto 1fr auto; /* brand | spazio | loghi */
@@ -65,29 +64,21 @@
     .logos{display:flex;align-items:center;gap:14px}
     .logos img{
       height:32px; max-width:140px; object-fit:contain;
-      background:transparent; border:none; padding:0; border-radius:0;
-      filter:none;
+      background:transparent; border:none; padding:0; border-radius:0; filter:none;
     }
 
     .controls{display:flex;gap:10px;align-items:center;justify-self:center}
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
 
-    /* ====== TABS (schede colonna destra) ====== */
+    /* ====== TABS (colonna destra) ====== */
     .tabs{display:flex;gap:8px;flex-wrap:wrap}
     .tab{
       background:var(--bg);
       border:1px solid var(--border);
-      padding:8px 12px;
-      border-radius:999px;
-      cursor:pointer;
-      font-weight:600;
+      padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;
     }
-    .tab.is-active{
-      background:var(--primary);
-      color:var(--primary-contrast);
-      border-color:var(--primary);
-    }
+    .tab.is-active{background:var(--primary);color:var(--primary-contrast);border-color:var(--primary)}
     .tab-panel.is-hidden{display:none}
 
     /* ====== MAIN ====== */
@@ -99,32 +90,25 @@
       display:flex;flex-direction:column;min-height:560px
     }
 
-    /* Chat log scrollabile & composer fisso (sticky) */
+    /* Chat */
     .chat-wrap{position:relative;display:flex;flex-direction:column;min-height:0}
     .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
     .composer{
-      position:sticky;bottom:0;z-index:1;
-      display:flex;gap:12px;padding:12px;border-top:1px solid var(--border);
-      background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));
-      backdrop-filter:saturate(1.1);
+      position:sticky;bottom:0;z-index:1;display:flex;gap:12px;padding:12px;border-top:1px solid var(--border);
+      background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));backdrop-filter:saturate(1.1);
     }
 
-    /* Scrollbar personalizzata */
+    /* Scrollbar chat */
     .chat-log::-webkit-scrollbar{width:12px}
     .chat-log::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:12px}
     .chat-log::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:12px;border:3px solid var(--scrollbar-track)}
     .chat-log::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-hover)}
 
-    /* Frecce su/giù per lo scroll */
-    .scroll-ctrl{
-      position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:6px;
-      pointer-events:none;
-    }
+    /* Frecce scroll */
+    .scroll-ctrl{position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
     .scroll-ctrl button{
-      pointer-events:auto;
-      width:28px;height:28px;border-radius:10px;border:1px solid var(--border);
-      background:var(--bg);cursor:pointer;font-weight:700;line-height:1;
-      box-shadow:0 2px 8px rgba(2,6,23,.06)
+      pointer-events:auto;width:28px;height:28px;border-radius:10px;border:1px solid var(--border);
+      background:var(--bg);cursor:pointer;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(2,6,23,.06)
     }
 
     /* Messaggi */
@@ -135,6 +119,7 @@
     .msg.assistant{align-self:flex-start;background:var(--assistant-bubble)}
     .msg .role{font-weight:600;font-size:12px;opacity:.7;display:block;margin-bottom:4px}
 
+    /* Feedback msg */
     .feedback{display:flex;align-items:center;gap:8px;margin-top:8px}
     .fb-btn{border:1px solid var(--border);background:var(--bg);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
     .fb-btn[aria-pressed="true"]{outline:2px solid var(--primary)}
@@ -169,7 +154,7 @@
 </head>
 <body>
   <script>
-    // Base URL: GitHub Pages vs same-origin
+    // Base URL
     const SAME_ORIGIN_BASE = '';
     const N8N_HOST = 'https://n8n.78.46.243.48.sslip.io';
     const ORIGIN_BASE = location.hostname.endsWith('github.io') ? N8N_HOST : SAME_ORIGIN_BASE;
@@ -177,12 +162,10 @@
     const CONFIG = {
       botName: "Lab Balda Bot",
       courseSubtitle: "Il chatbot di IA per gli studenti di SFP",
-      // Immagini
       logoUrl: "/chatbot/assets/lab.png",
       botAvatarUrl: "/chatbot/assets/bot.jpeg",
       labLogoUrl: "/chatbot/assets/lab.png",
       uniLogoUrl: "/chatbot/assets/uni.png",
-      // Endpoints n8n
       n8nWebhookUrl: ORIGIN_BASE + "/webhook/chatbot",
       feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
       defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
@@ -210,7 +193,6 @@
 
   <div class="container" id="app">
     <header>
-      <!-- BRAND con infografica nera -->
       <div class="brand">
         <div class="ai-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -225,7 +207,6 @@
         </div>
       </div>
 
-      <!-- Controlli -->
       <div class="controls">
         <span class="pill small">n8n-ready</span>
         <select id="themeSelect" class="select" title="Tema">
@@ -237,7 +218,6 @@
         </select>
       </div>
 
-      <!-- Loghi affiancati (LAB + UniBA) -->
       <div class="logos" aria-label="Loghi istituzionali">
         <img id="labLogo" alt="Laboratorio" />
         <img id="uniLogo" alt="Università degli Studi di Bari" />
@@ -266,7 +246,6 @@
       </div>
 
       <aside class="info-card">
-        <!-- NAV TAB -->
         <header>
           <nav class="tabs" role="tablist" aria-label="Sezioni">
             <button class="tab is-active" data-tab="guida" role="tab" aria-selected="true">Guida</button>
@@ -275,7 +254,6 @@
           </nav>
         </header>
 
-        <!-- PANNELLO: GUIDA -->
         <div class="content tab-panel" data-panel="guida">
           <div class="chip">Cosa può fare</div>
           <ul id="canDo" class="tips"></ul>
@@ -286,13 +264,11 @@
           <p class="small" id="disclaimer" style="margin-top:12px"></p>
         </div>
 
-        <!-- PANNELLO: PROMPT -->
         <div class="content tab-panel is-hidden" data-panel="prompt">
           <div class="chip">Mini-guida ai prompt</div>
           <ul id="promptTips" class="tips"></ul>
         </div>
 
-        <!-- PANNELLO: SIMULAZIONE -->
         <div class="content tab-panel is-hidden" data-panel="sim">
           <div class="chip">Preparati all’esame</div>
           <p class="small">
@@ -300,12 +276,10 @@
             Riceverai un <strong>feedback costruttivo</strong> su contenuti, collegamenti tra libri, correzioni e suggerimenti.
           </p>
 
-          <!-- LIBRI (popolati via JS) -->
           <div id="booksAllWrap" style="display:grid;gap:6px">
             <label class="small">Libri (puoi selezionare anche tutti)</label>
           </div>
 
-          <!-- NUMERO DOMANDE: 1..5 -->
           <div style="margin-top:10px">
             <label class="small">Numero di domande</label>
             <select id="qCount" class="select" style="width:100%">
@@ -317,10 +291,8 @@
             </select>
           </div>
 
-          <!-- COMANDI -->
           <button id="examStartBtn" class="btn" style="width:100%;margin-top:12px">Avvia simulazione</button>
 
-          <!-- AREA EROGAZIONE -->
           <div id="examPane" style="margin-top:14px;display:none">
             <div class="chip">Domanda <span id="examProg">1/1</span></div>
             <div id="examQuestion" style="margin:10px 0"></div>
@@ -444,6 +416,7 @@
       const total = Number(qCountSelect.value||1);
 
       examState = { total, index:0, books, questions:[], current:null };
+      // placeholder: finché non colleghiamo n8n, generiamo domande fittizie
       examState.questions = Array.from({length:total}).map((_,i)=>({
         id:`Q${i+1}`,
         prompt:`[Domanda ${i+1}] Testo della domanda dal set di libri selezionati (${books.join(", ")})`
@@ -590,7 +563,7 @@
       return true;
     }
 
-    /* ---------- HANDLERS CHAT ---------- */
+    /* ---------- HANDLER CHAT ---------- */
     async function handleSend(){
       const text = inputEl.value.trim(); if(!text) return;
       addUserMessage(text); inputEl.value = '';
@@ -607,7 +580,7 @@
     btnUp.addEventListener('click', ()=> chatLog.scrollBy({ top: -220, behavior: 'smooth' }));
     btnDown.addEventListener('click', ()=> chatLog.scrollBy({ top: 220, behavior: 'smooth' }));
 
-    // Input vocale (se supportato)
+    // Input vocale
     let recognition = null;
     if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -618,7 +591,7 @@
       micBtn.addEventListener('click', ()=>{ if(micBtn.classList.contains('recording')){ recognition.stop(); return; } try { recognition.start(); micBtn.classList.add('recording'); } catch {} });
     } else { micBtn.disabled = true; micBtn.title = 'Input vocale non supportato nel browser'; }
 
-    // Messaggio di benvenuto (senza feedback)
+    // Messaggio di benvenuto
     addAssistantMessage(CONFIG.welcome, {system:true});
 
     /* ---------- FORMATTAZIONE RISPOSTE ---------- */
