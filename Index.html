@@ -430,6 +430,101 @@ function renderBooksAll(){
   });
 }
 renderBooksAll();
+// --- Logica simulazione esame ---
+const examStartBtn = document.getElementById('examStartBtn');
+const examPane = document.getElementById('examPane');
+const examQuestion = document.getElementById('examQuestion');
+const studentAnswer = document.getElementById('studentAnswer');
+const confirmAnswerBtn = document.getElementById('confirmAnswerBtn');
+const nextBtn = document.getElementById('nextBtn');
+const evalFeedback = document.getElementById('evalFeedback');
+const examProg = document.getElementById('examProg');
+const qCountSelect = document.getElementById('qCount');
+
+let examState = { total:0, index:0, books:[], questions:[], current:null };
+
+// Avvio simulazione
+examStartBtn.addEventListener('click', async ()=>{
+  // libri selezionati
+  const books = Array.from(document.querySelectorAll('#booksAllWrap input[type="checkbox"]:checked')).map(i=>i.value);
+  if(books.length===0){ alert("Seleziona almeno un libro."); return; }
+
+  // numero domande
+  const total = Number(qCountSelect.value||1);
+
+  // reset stato
+  examState = { total, index:0, books, questions:[], current:null };
+  
+  // per ora domanda fittizia: in futuro n8n fornirà la lista
+  examState.questions = Array.from({length:total}).map((_,i)=>({
+    id:`Q${i+1}`,
+    prompt:`[Domanda ${i+1}] Testo della domanda dal set di libri selezionati (${books.join(", ")})`
+  }));
+
+  // mostra prima domanda
+  showNextQuestion();
+});
+
+// Mostra domanda corrente
+function showNextQuestion(){
+  examState.index++;
+  if(examState.index > examState.total){
+    examPane.style.display='none';
+    addAssistantMessage("✅ Simulazione completata.");
+    return;
+  }
+  examState.current = examState.questions[examState.index-1];
+  examProg.textContent = `${examState.index}/${examState.total}`;
+  examQuestion.textContent = examState.current.prompt;
+  studentAnswer.value = "";
+  studentAnswer.disabled = false;
+  confirmAnswerBtn.disabled = false;
+  nextBtn.disabled = true;
+  evalFeedback.style.display = "none";
+  examPane.style.display='block';
+}
+
+// Conferma risposta
+confirmAnswerBtn.addEventListener('click', async ()=>{
+  const answer = studentAnswer.value.trim();
+  if(!answer){ alert("Scrivi una risposta."); return; }
+
+  confirmAnswerBtn.disabled = true;
+  studentAnswer.disabled = true;
+  setLoading(true);
+
+  try{
+    const payload = {
+      type:"exam_answer",
+      sessionId,
+      questionId: examState.current.id,
+      userAnswer: answer,
+      books: examState.books,
+      expectedFeedback: "Fornisci un feedback costruttivo valutando i contenuti, i collegamenti tra i libri, evidenzia errori evidenti e suggerisci cosa approfondire."
+    };
+
+    const res = await fetch(CONFIG.n8nWebhookUrl, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    evalFeedback.style.display="block";
+    evalFeedback.textContent = data.feedback || "⚠️ Nessun feedback ricevuto.";
+    nextBtn.disabled = false;
+  }catch(e){
+    evalFeedback.style.display="block";
+    evalFeedback.textContent = "Errore durante la valutazione.";
+  }finally{
+    setLoading(false);
+  }
+});
+
+// Passa alla prossima domanda
+nextBtn.addEventListener('click', ()=>{
+  showNextQuestion();
+});
 
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
 
