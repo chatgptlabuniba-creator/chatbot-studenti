@@ -142,19 +142,24 @@
       feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
       defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
       canDo: [
-        "Risponde a domande su programma del corso",
-        "Chiarisce concetti con spiegazioni ed esempi"
+        "Ti aiuta a capire meglio i concetti del corso, spiegandoli con parole semplici",
+        "Ti fa esempi concreti presi dai libri di testo per rendere tutto più chiaro",
+        "Ti propone piccole strategie e "trucchi" per ricordare meglio ciò che studi",
+        "Può farti brevi domande o mini-quiz per allenarti a verificare se hai capito",
+        "Adatta la sua risposta al tipo di richiesta: spiegazione, esercitazione o memorizzazione"
       ],
       cannotDo: [
-        "Non sostituisce lo studio individuale",
-        "Non fornisce risposte su argomenti estranei al corso",
-        "Non emette giudizi o voti ufficiali"
+        "Non può rispondere a domande fuori dai libri di testo del corso",
+        "Non sostituisce lo studio personale: è un supporto, non un’alternativa ai libri o alle lezioni",
+        "Non sa rispondere a domande burocratiche o organizzative  come esami, iscrizioni, calendario, ecc.",
+        "Non può scrivere per te elaborati già pronti",
+        "Non è “la verità assoluta”: può sbagliare, quindi confronta sempre con i testi e gli appunti"
       ],
       promptTips: [
         "Sii specifico: “Spiegami la differenza tra X e Y con un esempio pratico”.",
-        "Dai contesto: livello del corso, autore o capitolo.",
+        "Più la tua domanda è chiara (ad esempio indicando il capitolo o l’argomento), più la risposta sarà utile",
         "Chiedi formato: “In 5 bullet chiari + 1 esempio d’esame”.",
-        "Se la risposta non è chiara: “Riformula più semplice, 3 punti”."
+        "Se la risposta non è chiara: “Riformula più semplice”."
       ],
       disclaimer: "Usa il bot in modo responsabile. Verifica sempre con i materiali ufficiali.",
       welcome: "Ciao! Sono Lab Balda Bot. Scrivi una domanda oppure usa il microfono.",
