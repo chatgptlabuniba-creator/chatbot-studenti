@@ -2,6 +2,11 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
+  <!-- STEP 3: no-cache assoluto -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lab Balda Bot – Il chatbot di IA per gli studenti di SFP</title>
   <meta name="description" content="Chatbot per studenti integrato con n8n, con guida all’uso e simulazione d’esame.">
@@ -31,87 +36,47 @@
       color:var(--text)
     }
 
-    /* ====== LAYOUT ====== */
-    .container{
-      max-width:var(--maxw);
-      margin:0 auto;
-      padding:20px var(--gutter);
-      display:grid;gap:16px;
-      grid-template-columns:1fr;grid-template-rows:auto 1fr auto;
-      min-height:100dvh
-    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:20px var(--gutter);display:grid;gap:16px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:100dvh}
 
-    /* ====== HEADER ====== */
     header{
-      display:grid;
-      grid-template-columns:auto 1fr auto; /* brand | spazio | loghi */
-      align-items:center; gap:16px;
-      background:var(--card);
-      padding:14px 16px;
-      border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+      display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+      background:var(--card);padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)
     }
     .brand{display:flex;align-items:center;gap:14px;min-width:0}
-    .ai-badge{
-      width:54px;height:54px;flex:0 0 54px;border-radius:14px;
-      background:#0b1220; display:grid;place-items:center;
-      box-shadow:inset 0 0 0 1px #111827;
-    }
+    .ai-badge{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:#0b1220;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #111827}
     .ai-badge svg{width:32px;height:32px;stroke:#fff}
     .brand-text{line-height:1.1}
     .brand-text .title{font-weight:800;letter-spacing:.2px;font-size:18px}
     .brand-text .subtitle{color:var(--muted);font-size:14px;margin-top:2px}
 
     .logos{display:flex;align-items:center;gap:14px}
-    .logos img{
-      height:32px; max-width:140px; object-fit:contain;
-      background:transparent; border:none; padding:0; border-radius:0; filter:none;
-    }
+    .logos img{height:32px;max-width:140px;object-fit:contain;background:transparent;border:none;padding:0;border-radius:0;filter:none}
 
     .controls{display:flex;gap:10px;align-items:center;justify-self:center}
     .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
     .pill{cursor:default}
 
-    /* ====== TABS (colonna destra) ====== */
     .tabs{display:flex;gap:8px;flex-wrap:wrap}
-    .tab{
-      background:var(--bg);
-      border:1px solid var(--border);
-      padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;
-    }
+    .tab{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600}
     .tab.is-active{background:var(--primary);color:var(--primary-contrast);border-color:var(--primary)}
     .tab-panel.is-hidden{display:none}
 
-    /* ====== MAIN ====== */
     .main{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
     @media(max-width:1000px){.main{grid-template-columns:1fr}}
 
-    .chat-card,.info-card{
-      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
-      display:flex;flex-direction:column;min-height:560px
-    }
-
-    /* Chat */
+    .chat-card,.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:560px}
     .chat-wrap{position:relative;display:flex;flex-direction:column;min-height:0}
     .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
-    .composer{
-      position:sticky;bottom:0;z-index:1;display:flex;gap:12px;padding:12px;border-top:1px solid var(--border);
-      background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));backdrop-filter:saturate(1.1);
-    }
+    .composer{position:sticky;bottom:0;z-index:1;display:flex;gap:12px;padding:12px;border-top:1px solid var(--border);background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));backdrop-filter:saturate(1.1)}
 
-    /* Scrollbar chat */
     .chat-log::-webkit-scrollbar{width:12px}
     .chat-log::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:12px}
     .chat-log::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:12px;border:3px solid var(--scrollbar-track)}
     .chat-log::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-hover)}
 
-    /* Frecce scroll */
     .scroll-ctrl{position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-    .scroll-ctrl button{
-      pointer-events:auto;width:28px;height:28px;border-radius:10px;border:1px solid var(--border);
-      background:var(--bg);cursor:pointer;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(2,6,23,.06)
-    }
+    .scroll-ctrl button{pointer-events:auto;width:28px;height:28px;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(2,6,23,.06)}
 
-    /* Messaggi */
     .msg-row{display:flex;align-items:flex-start;gap:10px}
     .avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);object-fit:cover;flex:0 0 36px}
     .msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.45;border:1px solid var(--border);box-shadow:0 2px 10px rgba(2,6,23,.04);position:relative}
@@ -119,7 +84,6 @@
     .msg.assistant{align-self:flex-start;background:var(--assistant-bubble)}
     .msg .role{font-weight:600;font-size:12px;opacity:.7;display:block;margin-bottom:4px}
 
-    /* Feedback msg */
     .feedback{display:flex;align-items:center;gap:8px;margin-top:8px}
     .fb-btn{border:1px solid var(--border);background:var(--bg);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
     .fb-btn[aria-pressed="true"]{outline:2px solid var(--primary)}
@@ -154,6 +118,14 @@
 </head>
 <body>
   <script>
+    // STEP 4: version stamp (modifica quando ripubblichi)
+    const BUILD_VERSION = "v2025-09-11-12:45";
+    console.log("BUILD", BUILD_VERSION, location.href);
+    // (appendiamo al titolo per riconoscere a colpo d'occhio)
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.title = document.title + " · " + BUILD_VERSION;
+    });
+
     // Base URL
     const SAME_ORIGIN_BASE = '';
     const N8N_HOST = 'https://n8n.78.46.243.48.sslip.io';
@@ -324,10 +296,8 @@
     const micBtn = document.getElementById('micBtn');
     const loader = document.getElementById('loader');
 
-    // Immagini loghi
     document.getElementById('labLogo').src = CONFIG.labLogoUrl;
     document.getElementById('uniLogo').src = CONFIG.uniLogoUrl;
-
     document.getElementById('year').textContent = new Date().getFullYear();
 
     function listInto(id, arr){
@@ -348,7 +318,7 @@
     themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
     themeSelect.addEventListener('change', e => applyTheme(e.target.value));
 
-    // --- Gestione Tabs ---
+    // Tabs
     document.querySelectorAll('.tab').forEach(btn=>{
       btn.addEventListener('click', ()=>{
         document.querySelectorAll('.tab').forEach(t=>t.classList.remove('is-active'));
@@ -359,7 +329,7 @@
       });
     });
 
-    // --- Catalogo libri per simulazione ---
+    // Catalogo libri
     const BOOKS_CATALOG = {
       "Metodologia della ricerca educativa e didattica": [
         { id:"met-1", titolo:"Libro A", codice:"MET1" },
@@ -372,24 +342,17 @@
         { id:"val-3", titolo:"Libro F", codice:"VAL3" }
       ]
     };
-
     function renderBooksAll(){
       const wrap = document.getElementById('booksAllWrap');
       if(!wrap) return;
       wrap.innerHTML = '<label class="small">Libri (puoi selezionare anche tutti)</label>';
       Object.keys(BOOKS_CATALOG).forEach(disciplina=>{
         const title = document.createElement('div');
-        title.style.fontWeight='600';
-        title.style.marginTop='6px';
-        title.textContent = disciplina;
+        title.style.fontWeight='600'; title.style.marginTop='6px'; title.textContent = disciplina;
         wrap.appendChild(title);
-
         BOOKS_CATALOG[disciplina].forEach(libro=>{
           const row = document.createElement('label');
-          row.style.display='flex';
-          row.style.alignItems='center';
-          row.style.gap='8px';
-          row.style.margin='4px 0';
+          row.style.display='flex'; row.style.alignItems='center'; row.style.gap='8px'; row.style.margin='4px 0';
           row.innerHTML = `<input type="checkbox" value="${libro.codice}"> ${libro.titolo}`;
           wrap.appendChild(row);
         });
@@ -397,7 +360,7 @@
     }
     renderBooksAll();
 
-    // --- Logica simulazione esame ---
+    // Simulazione
     const examStartBtn = document.getElementById('examStartBtn');
     const examPane = document.getElementById('examPane');
     const examQuestion = document.getElementById('examQuestion');
@@ -414,9 +377,7 @@
       const books = Array.from(document.querySelectorAll('#booksAllWrap input[type="checkbox"]:checked')).map(i=>i.value);
       if(books.length===0){ alert("Seleziona almeno un libro."); return; }
       const total = Number(qCountSelect.value||1);
-
       examState = { total, index:0, books, questions:[], current:null };
-      // placeholder: finché non colleghiamo n8n, generiamo domande fittizie
       examState.questions = Array.from({length:total}).map((_,i)=>({
         id:`Q${i+1}`,
         prompt:`[Domanda ${i+1}] Testo della domanda dal set di libri selezionati (${books.join(", ")})`
@@ -434,10 +395,8 @@
       examState.current = examState.questions[examState.index-1];
       examProg.textContent = `${examState.index}/${examState.total}`;
       examQuestion.textContent = examState.current.prompt;
-      studentAnswer.value = "";
-      studentAnswer.disabled = false;
-      confirmAnswerBtn.disabled = false;
-      nextBtn.disabled = true;
+      studentAnswer.value = ""; studentAnswer.disabled = false;
+      confirmAnswerBtn.disabled = false; nextBtn.disabled = true;
       evalFeedback.style.display = "none";
       examPane.style.display='block';
     }
@@ -445,40 +404,28 @@
     confirmAnswerBtn.addEventListener('click', async ()=>{
       const answer = studentAnswer.value.trim();
       if(!answer){ alert("Scrivi una risposta."); return; }
-      confirmAnswerBtn.disabled = true;
-      studentAnswer.disabled = true;
-      setLoading(true);
+      confirmAnswerBtn.disabled = true; studentAnswer.disabled = true; setLoading(true);
       try{
         const payload = {
-          type:"exam_answer",
-          sessionId,
-          questionId: examState.current.id,
-          userAnswer: answer,
-          books: examState.books,
+          type:"exam_answer", sessionId, questionId: examState.current.id,
+          userAnswer: answer, books: examState.books,
           expectedFeedback: "Fornisci un feedback costruttivo valutando i contenuti, i collegamenti tra i libri, evidenzia errori evidenti e suggerisci cosa approfondire."
         };
-        const res = await fetch(CONFIG.n8nWebhookUrl, {
-          method:'POST',
-          headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(CONFIG.n8nWebhookUrl, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
         const data = await res.json();
         evalFeedback.style.display="block";
         evalFeedback.textContent = data.feedback || "⚠️ Nessun feedback ricevuto.";
         nextBtn.disabled = false;
       }catch(e){
-        evalFeedback.style.display="block";
-        evalFeedback.textContent = "Errore durante la valutazione.";
-      }finally{
-        setLoading(false);
-      }
+        evalFeedback.style.display="block"; evalFeedback.textContent = "Errore durante la valutazione.";
+      }finally{ setLoading(false); }
     });
 
     nextBtn.addEventListener('click', ()=>{ showNextQuestion(); });
 
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
 
-    /* ---------- RENDER MESSAGGI ---------- */
+    // Messaggi chat
     function addAssistantMessage(text, {system=false}={}){
       const row = document.createElement('div'); row.className = 'msg-row';
       const avatar = document.createElement('img'); avatar.className = 'avatar'; avatar.src = CONFIG.botAvatarUrl; avatar.alt = 'Bot';
@@ -489,27 +436,21 @@
       row.appendChild(avatar); row.appendChild(msg); chatLog.appendChild(row);
       chatLog.scrollTop = chatLog.scrollHeight;
     }
-
     function addUserMessage(text){
       const msg = document.createElement('div'); msg.className = 'msg user';
       msg.innerHTML = `<span class="role">Tu</span>` + sanitizeBasic(text);
       chatLog.appendChild(msg); chatLog.scrollTop = chatLog.scrollHeight;
     }
-
     function renderFeedback(messageId){
       const wrap = document.createElement('div'); wrap.className = 'feedback';
       const up = document.createElement('button'); up.className='fb-btn'; up.textContent='👍'; up.title='Utile'; up.setAttribute('aria-pressed','false');
       const down = document.createElement('button'); down.className='fb-btn'; down.textContent='👎'; down.title='Non utile'; down.setAttribute('aria-pressed','false');
       const form = document.createElement('div'); form.className='fb-form';
       form.innerHTML = `<textarea placeholder="Aggiungi un commento (facoltativo)…"></textarea>
-                        <div class='fb-actions'>
-                          <button class='fb-submit'>Invia feedback</button>
-                          <button class='fb-cancel'>Annulla</button>
-                        </div>`;
+                        <div class='fb-actions'><button class='fb-submit'>Invia feedback</button><button class='fb-cancel'>Annulla</button></div>`;
       let rating = null;
       function select(val){ rating = val; up.setAttribute('aria-pressed', val==='up'); down.setAttribute('aria-pressed', val==='down'); form.style.display='block'; }
-      up.addEventListener('click', ()=> select('up'));
-      down.addEventListener('click', ()=> select('down'));
+      up.addEventListener('click', ()=> select('up')); down.addEventListener('click', ()=> select('down'));
       form.querySelector('.fb-cancel').addEventListener('click', ()=>{ rating=null; up.setAttribute('aria-pressed','false'); down.setAttribute('aria-pressed','false'); form.style.display='none'; });
       form.querySelector('.fb-submit').addEventListener('click', async ()=>{
         const comment = form.querySelector('textarea').value.trim();
@@ -527,21 +468,12 @@
       return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]);
     }
 
-    /* ---------- CHIAMATE n8n ---------- */
     async function sendToN8N(userText){
       const payload = { message: userText, sessionId };
-      const res = await fetch(CONFIG.n8nWebhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
-        mode: 'cors', cache: 'no-store', credentials: 'omit',
-      });
+      const res = await fetch(CONFIG.n8nWebhookUrl, { method:'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), mode:'cors', cache:'no-store', credentials:'omit' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const ct = res.headers.get('content-type') || '';
-      if (ct.includes('application/json')) {
-        const json = await res.json();
-        return json.answer ?? json.data?.answer ?? JSON.stringify(json);
-      }
+      if (ct.includes('application/json')) { const json = await res.json(); return json.answer ?? json.data?.answer ?? JSON.stringify(json); }
       return await res.text();
     }
 
@@ -550,20 +482,15 @@
       const lastUserMsg = Array.from(document.querySelectorAll('.msg.user')).pop();
       const lastAssistantRow = Array.from(document.querySelectorAll('.msg.assistant')).pop();
       const payload = {
-        sessionId, messageId, rating,
-        comment: comment || null,
-        timestamp: new Date().toISOString(),
-        userAgent: navigator.userAgent,
+        sessionId, messageId, rating, comment: comment || null, timestamp: new Date().toISOString(), userAgent: navigator.userAgent,
         lastUserText: lastUserMsg ? lastUserMsg.textContent.replace(/^Tu\s*/, '') : null,
         assistantText: lastAssistantRow ? lastAssistantRow.textContent.replace(/^.+?\s*/, '') : null
       };
       const headers = { 'Content-Type': 'application/json' };
       const res = await withTimeout(fetch(CONFIG.feedbackWebhookUrl, { method:'POST', headers, body: JSON.stringify(payload) }), CONFIG.fetchOptions.timeoutMs);
-      if(!res.ok) throw new Error(`HTTP ${res.status}`);
-      return true;
+      if(!res.ok) throw new Error(`HTTP ${res.status}`); return true;
     }
 
-    /* ---------- HANDLER CHAT ---------- */
     async function handleSend(){
       const text = inputEl.value.trim(); if(!text) return;
       addUserMessage(text); inputEl.value = '';
@@ -574,7 +501,6 @@
     sendBtn.addEventListener('click', handleSend);
     inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
 
-    // Frecce di scorrimento per la chat
     const btnUp = document.getElementById('scrollUp');
     const btnDown = document.getElementById('scrollDown');
     btnUp.addEventListener('click', ()=> chatLog.scrollBy({ top: -220, behavior: 'smooth' }));
@@ -591,13 +517,9 @@
       micBtn.addEventListener('click', ()=>{ if(micBtn.classList.contains('recording')){ recognition.stop(); return; } try { recognition.start(); micBtn.classList.add('recording'); } catch {} });
     } else { micBtn.disabled = true; micBtn.title = 'Input vocale non supportato nel browser'; }
 
-    // Messaggio di benvenuto
     addAssistantMessage(CONFIG.welcome, {system:true});
 
-    /* ---------- FORMATTAZIONE RISPOSTE ---------- */
-    function escapeHtml(str){
-      return String(str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s]));
-    }
+    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s])); }
     function mdToHtml(s){
       let out = escapeHtml(String(s));
       out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>');
@@ -611,6 +533,7 @@
     }
     function sanitizeBasic(str){ return escapeHtml(String(str)).replace(/\n/g,'<br/>'); }
     function formatAnswer(str){ return mdToHtml(str); }
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
