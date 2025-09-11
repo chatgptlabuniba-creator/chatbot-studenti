@@ -351,7 +351,20 @@
     }
     themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
     themeSelect.addEventListener('change', e => applyTheme(e.target.value));
+    // --- Gestione Tabs ---
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    // disattiva tutti
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('is-active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('is-hidden'));
 
+    // attiva quello cliccato
+    btn.classList.add('is-active');
+    const panel = document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`);
+    if(panel) panel.classList.remove('is-hidden');
+  });
+});
+    
     function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
 
     /* ---------- RENDER MESSAGGI ---------- */
