@@ -2,542 +2,163 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <!-- STEP 3: no-cache assoluto -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lab Balda Bot – Il chatbot di IA per gli studenti di SFP</title>
-  <meta name="description" content="Chatbot per studenti integrato con n8n, con guida all’uso e simulazione d’esame.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Balda Bot</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
   <style>
-    :root{
-      --bg:#ffffff;--bg-soft:#f5f7fb;--card:#ffffff;--text:#0f172a;--muted:#475569;
-      --primary:#2563eb;--primary-contrast:#ffffff;--border:#e5e7eb;
-      --user-bubble:#e2e8f0;--assistant-bubble:#eef2ff;--shadow:0 10px 30px rgba(2,6,23,.08);--radius:18px;
-      --maxw:1320px; --gutter:18px;
-      --scrollbar:#cbd5e1; --scrollbar-hover:#94a3b8; --scrollbar-track:#f1f5f9;
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
     }
-    [data-theme="accademia"]{--bg:#f7faff;--bg-soft:#eef5ff;--card:#ffffff;--text:#0b1220;--muted:#475569;--primary:#1d4ed8;--primary-contrast:#ffffff;--border:#dbe3f8;--user-bubble:#e9eefc;--assistant-bubble:#e6f0ff;--shadow:0 10px 30px rgba(16,37,84,.1);--scrollbar:#c7d2fe;--scrollbar-hover:#93c5fd;--scrollbar-track:#eef2ff;}
-    [data-theme="tramonto"]{--bg:#fff7f6;--bg-soft:#ffecea;--card:#ffffff;--text:#231f20;--muted:#5b5555;--primary:#ef4444;--primary-contrast:#ffffff;--border:#ffd5cf;--user-bubble:#ffe1dc;--assistant-bubble:#fff0ee;--shadow:0 10px 30px rgba(190,24,93,.1);}
-    [data-theme="bosco"]{--bg:#f6fff9;--bg-soft:#e8f7ee;--card:#ffffff;--text:#0f1e16;--muted:#3f5d4c;--primary:#16a34a;--primary-contrast:#ffffff;--border:#cfe9da;--user-bubble:#dff5e7;--assistant-bubble:#eefaf3;--shadow:0 10px 30px rgba(4,120,87,.1);}
-    [data-theme="scuro"]{--bg:#0b1220;--bg-soft:#0f172a;--card:#111827;--text:#e5e7eb;--muted:#94a3b8;--primary:#60a5fa;--primary-contrast:#0b1220;--border:#1f2937;--user-bubble:#1f2937;--assistant-bubble:#0f172a;--shadow:0 12px 32px rgba(0,0,0,.35);--scrollbar:#374151;--scrollbar-hover:#4b5563;--scrollbar-track:#0f172a;}
-
-    *{box-sizing:border-box} html,body{height:100%}
-    body{
-      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
-      background:
-        radial-gradient(1200px 600px at 85% -100px,var(--bg-soft),transparent 60%),
-        radial-gradient(1000px 500px at -20% -40px,var(--bg-soft),transparent 60%),
-        var(--bg);
-      color:var(--text)
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
-
-    .container{max-width:var(--maxw);margin:0 auto;padding:20px var(--gutter);display:grid;gap:16px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:100dvh}
-
-    header{
-      display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
-      background:var(--card);padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)
+    .logos img {
+      height: 40px;
+      margin-left: 15px;
     }
-    .brand{display:flex;align-items:center;gap:14px;min-width:0}
-    .ai-badge{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:#0b1220;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #111827}
-    .ai-badge svg{width:32px;height:32px;stroke:#fff}
-    .brand-text{line-height:1.1}
-    .brand-text .title{font-weight:800;letter-spacing:.2px;font-size:18px}
-    .brand-text .subtitle{color:var(--muted);font-size:14px;margin-top:2px}
-
-    .logos{display:flex;align-items:center;gap:14px}
-    .logos img{height:32px;max-width:140px;object-fit:contain;background:transparent;border:none;padding:0;border-radius:0;filter:none}
-
-    .controls{display:flex;gap:10px;align-items:center;justify-self:center}
-    .select,.pill{appearance:none;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:10px 12px;border-radius:999px;font-size:14px}
-    .pill{cursor:default}
-
-    .tabs{display:flex;gap:8px;flex-wrap:wrap}
-    .tab{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600}
-    .tab.is-active{background:var(--primary);color:var(--primary-contrast);border-color:var(--primary)}
-    .tab-panel.is-hidden{display:none}
-
-    .main{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
-    @media(max-width:1000px){.main{grid-template-columns:1fr}}
-
-    .chat-card,.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:560px}
-    .chat-wrap{position:relative;display:flex;flex-direction:column;min-height:0}
-    .chat-log{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
-    .composer{position:sticky;bottom:0;z-index:1;display:flex;gap:12px;padding:12px;border-top:1px solid var(--border);background:linear-gradient(to top,var(--card) 85%, rgba(255,255,255,0));backdrop-filter:saturate(1.1)}
-
-    .chat-log::-webkit-scrollbar{width:12px}
-    .chat-log::-webkit-scrollbar-track{background:var(--scrollbar-track);border-radius:12px}
-    .chat-log::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:12px;border:3px solid var(--scrollbar-track)}
-    .chat-log::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-hover)}
-
-    .scroll-ctrl{position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-    .scroll-ctrl button{pointer-events:auto;width:28px;height:28px;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(2,6,23,.06)}
-
-    .msg-row{display:flex;align-items:flex-start;gap:10px}
-    .avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);object-fit:cover;flex:0 0 36px}
-    .msg{max-width:85%;padding:12px 14px;border-radius:16px;font-size:15px;line-height:1.45;border:1px solid var(--border);box-shadow:0 2px 10px rgba(2,6,23,.04);position:relative}
-    .msg.user{align-self:flex-end;background:var(--user-bubble)}
-    .msg.assistant{align-self:flex-start;background:var(--assistant-bubble)}
-    .msg .role{font-weight:600;font-size:12px;opacity:.7;display:block;margin-bottom:4px}
-
-    .feedback{display:flex;align-items:center;gap:8px;margin-top:8px}
-    .fb-btn{border:1px solid var(--border);background:var(--bg);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
-    .fb-btn[aria-pressed="true"]{outline:2px solid var(--primary)}
-    .fb-form{display:none;margin-top:8px}
-    .fb-form textarea{width:100%;min-height:60px;border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--bg);color:var(--text);font:inherit}
-    .fb-actions{display:flex;gap:8px;margin-top:6px}
-    .fb-submit{background:var(--primary);color:var(--primary-contrast);border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
-    .fb-cancel{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:10px;cursor:pointer}
-
-    .input{flex:1;resize:none;border:1px solid var(--border);border-radius:14px;padding:12px 12px;min-height:48px;max-height:32dvh;font:inherit;background:var(--bg);color:var(--text)}
-    .buttons{display:flex;gap:8px}
-    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--primary);color:var(--primary-contrast);padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
-    .btn.secondary{background:var(--bg);color:var(--text)}
-    .btn:disabled{opacity:.6;cursor:not-allowed}
-
-    .info-card header{padding:14px 16px;border-bottom:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0}
-    .info-card .content{padding:16px;display:grid;gap:12px}
-    .info-card h3{margin:0;font-size:18px}
-    .content .chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);font-size:12px}
-    .tips{margin:0 0 8px 16px}
-    .tips li{margin:6px 0}
-
-    .small{font-size:12px;color:var(--muted)}
-    .loader{display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:0 16px 12px}
-    .dot{width:6px;height:6px;background:var(--muted);border-radius:999px;animation:blink 1s infinite alternate}
-    .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
-    @keyframes blink{from{opacity:.2}to{opacity:1}}
-
-    footer{text-align:center;color:var(--muted);font-size:12px;padding-bottom:8px}
-    a{color:var(--primary);text-decoration:none}
+    .chat-container {
+      display: flex;
+      height: calc(100vh - 80px);
+    }
+    .chat-box {
+      flex: 3;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #dee2e6;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #dee2e6;
+    }
+    .chat-input textarea {
+      flex: 1;
+      resize: none;
+      padding: 10px;
+    }
+    .chat-input button {
+      margin-left: 10px;
+    }
+    .bot-message {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+    .bot-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .sidebar {
+      flex: 1;
+      padding: 20px;
+      background-color: #f1f3f5;
+    }
+    .tab-button {
+      margin-right: 10px;
+    }
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <script>
-    // STEP 4: version stamp (modifica quando ripubblichi)
-    const BUILD_VERSION = "v2025-09-11-12:45";
-    console.log("BUILD", BUILD_VERSION, location.href);
-    // (appendiamo al titolo per riconoscere a colpo d'occhio)
-    document.addEventListener('DOMContentLoaded', ()=>{
-      document.title = document.title + " · " + BUILD_VERSION;
-    });
+  <header>
+    <h5>Lab Balda Bot<br><small class="text-muted">Il chatbot di IA per gli studenti di SFP</small></h5>
+    <div class="logos">
+      <img src="logo_lab.png" alt="Laboratorio" />
+      <img src="logo_uniba.png" alt="Università degli Studi di Bari" />
+    </div>
+  </header>
 
-    // Base URL
-    const SAME_ORIGIN_BASE = '';
-    const N8N_HOST = 'https://n8n.78.46.243.48.sslip.io';
-    const ORIGIN_BASE = location.hostname.endsWith('github.io') ? N8N_HOST : SAME_ORIGIN_BASE;
-
-    const CONFIG = {
-      botName: "Lab Balda Bot",
-      courseSubtitle: "Il chatbot di IA per gli studenti di SFP",
-      logoUrl: "/chatbot/assets/lab.png",
-      botAvatarUrl: "/chatbot/assets/bot.jpeg",
-      labLogoUrl: "/chatbot/assets/lab.png",
-      uniLogoUrl: "/chatbot/assets/uni.png",
-      n8nWebhookUrl: ORIGIN_BASE + "/webhook/chatbot",
-      feedbackWebhookUrl: ORIGIN_BASE + "/webhook/ai-feedback",
-      defaultTheme: localStorage.getItem('chat_theme') || 'accademia',
-      canDo: [
-        "Ti aiuta a capire meglio i concetti del corso, spiegandoli con parole semplici",
-        "Ti fa esempi concreti presi dai libri di testo per rendere tutto più chiaro",
-        "Ti propone piccole strategie e "trucchi" per ricordare meglio ciò che studi",
-        "Può farti brevi domande o mini-quiz per allenarti a verificare se hai capito",
-        "Adatta la sua risposta al tipo di richiesta: spiegazione, esercitazione o memorizzazione"
-      ],
-      cannotDo: [
-        "Non può rispondere a domande fuori dai libri di testo del corso",
-        "Non sostituisce lo studio personale: è un supporto, non un’alternativa ai libri o alle lezioni",
-        "Non sa rispondere a domande burocratiche o organizzative  come esami, iscrizioni, calendario, ecc.",
-        "Non può scrivere per te elaborati già pronti",
-        "Non è “la verità assoluta”: può sbagliare, quindi confronta sempre con i testi e gli appunti"
-      ],
-      promptTips: [
-        "Sii specifico: “Spiegami la differenza tra X e Y con un esempio pratico”.",
-        "Più la tua domanda è chiara (ad esempio indicando il capitolo o l’argomento), più la risposta sarà utile",
-        "Chiedi formato: “In 5 bullet chiari + 1 esempio d’esame”.",
-        "Se la risposta non è chiara: “Riformula più semplice”."
-      ],
-      disclaimer: "Usa il bot in modo responsabile. Verifica sempre con i materiali ufficiali.",
-      welcome: "Ciao! Sono Lab Balda Bot. Scrivi una domanda oppure usa il microfono.",
-      fetchOptions: { timeoutMs: 45000 }
-    };
-  </script>
-
-  <div class="container" id="app">
-    <header>
-      <div class="brand">
-        <div class="ai-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 3a3 3 0 0 0-3 3v3H5a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h1v3a3 3 0 0 0 3 3h1"/>
-            <path d="M15 3a3 3 0 0 1 3 3v3h1a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-1v3a3 3 0 0 1-3 3h-1"/>
-            <path d="M12 6v12M12 6h2M12 10h2M12 14h2M12 18h2"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <div class="title">Lab Balda Bot</div>
-          <div class="subtitle">Il chatbot di IA per gli studenti di SFP</div>
+  <div class="chat-container">
+    <div class="chat-box">
+      <div class="chat-messages" id="chat">
+        <div class="bot-message">
+          <img src="avatar.png" alt="Bot" class="bot-avatar" />
+          <div>
+            <strong>Benvenuto!</strong> Sono il tuo assistente per lo studio. Scrivimi una domanda o seleziona una modalità a destra.
+          </div>
         </div>
       </div>
+      <div class="chat-input">
+        <textarea rows="1" placeholder="Scrivi qui... (Invio per inviare, Shift+Invio per andare a capo)"></textarea>
+        <button class="btn btn-primary">Invia ➡️</button>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="mb-3">
+        <button class="btn btn-outline-primary tab-button" onclick="showTab('guida')">Guida all'uso</button>
+        <button class="btn btn-outline-success tab-button" onclick="showTab('esame')">Preparati all'esame</button>
+      </div>
 
-      <div class="controls">
-        <span class="pill small">n8n-ready</span>
-        <select id="themeSelect" class="select" title="Tema">
-          <option value="accademia">Accademia (blu)</option>
-          <option value="tramonto">Tramonto</option>
-          <option value="bosco">Bosco</option>
-          <option value="scuro">Scuro</option>
-          <option value="">Chiaro</option>
+      <div id="guida" class="tab">
+        <h6>Cosa può fare</h6>
+        <ul>
+          <li>Spiegare in modo chiaro, con esempi e analogie, concetti complessi presenti nei tuoi libri</li>
+          <li>Aiutarti a comprendere meglio i contenuti degli esami scritti e orali</li>
+          <li>Farti domande simulate, correggere le tue risposte, suggerire miglioramenti</li>
+          <li>Offrirti mappe concettuali, sintesi, strategie di memorizzazione</li>
+        </ul>
+        <h6>Cosa non può fare</h6>
+        <ul>
+          <li>Sostituirsi al tuo studio</li>
+          <li>Conoscere contenuti che non siano nei tuoi libri</li>
+          <li>Prevedere con certezza le domande d’esame</li>
+        </ul>
+        <h6>Mini-guida ai prompt</h6>
+        <ul>
+          <li>“Spiegami con parole semplici il concetto di valutazione formativa con un esempio pratico”</li>
+          <li>“Forniscimi una mappa concettuale su tutti i tipi di valutazione”</li>
+          <li>“Fai 5 domande con correzione automatica a risposta multipla sulla valutazione autentica”</li>
+        </ul>
+      </div>
+
+      <div id="esame" class="tab hidden">
+        <p>Scegli i libri, il numero di domande (1–8) e rispondi per esteso. Riceverai un <strong>feedback costruttivo</strong> su contenuti, collegamenti tra libri, correzioni e suggerimenti.</p>
+        <label for="libri">Libri:</label>
+        <select id="libri" multiple class="form-select mb-2">
+          <option>Dai dati empirici alla valutazione</option>
+          <option>Imparare a valutare nella scuola primaria</option>
+          <option>L'agire valutativo</option>
+          <option>Il nuovo spirito scientifico e le scienze dell'educazione</option>
+          <option>La ricerca sperimentale in educazione</option>
+          <option>Manuale di ricerca educativa</option>
         </select>
+        <label for="numero-domande">Numero di domande:</label>
+        <select id="numero-domande" class="form-select mb-2">
+          <option>1 domanda</option>
+          <option>2 domande</option>
+          <option>3 domande</option>
+          <option>4 domande</option>
+          <option>5 domande</option>
+          <option>6 domande</option>
+          <option>7 domande</option>
+          <option>8 domande</option>
+        </select>
+        <button class="btn btn-success">Avvia simulazione</button>
       </div>
-
-      <div class="logos" aria-label="Loghi istituzionali">
-        <img id="labLogo" alt="Laboratorio" />
-        <img id="uniLogo" alt="Università degli Studi di Bari" />
-      </div>
-    </header>
-
-    <section class="main">
-      <div class="chat-card" aria-live="polite">
-        <div class="chat-wrap">
-          <div class="scroll-ctrl" aria-hidden="true">
-            <button id="scrollUp" title="Scorri su">▲</button>
-            <button id="scrollDown" title="Scorri giù">▼</button>
-          </div>
-
-          <div class="chat-log" id="chatLog"></div>
-          <div class="loader" id="loader"><span class="dot"></span><span class="dot"></span><span class="dot"></span> L'assistente sta scrivendo…</div>
-
-          <div class="composer">
-            <textarea id="input" class="input" placeholder="Scrivi qui… (Invio per inviare, Shift+Invio per andare a capo)"></textarea>
-            <div class="buttons">
-              <button id="micBtn" class="btn secondary" title="Dettatura vocale">🎤</button>
-              <button id="sendBtn" class="btn" title="Invia">Invia ⮕</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <aside class="info-card">
-        <header>
-          <nav class="tabs" role="tablist" aria-label="Sezioni">
-            <button class="tab is-active" data-tab="guida" role="tab" aria-selected="true">Guida</button>
-            <button class="tab" data-tab="prompt" role="tab" aria-selected="false">Prompt</button>
-            <button class="tab" data-tab="sim" role="tab" aria-selected="false">Simulazione</button>
-          </nav>
-        </header>
-
-        <div class="content tab-panel" data-panel="guida">
-          <div class="chip">Cosa può fare</div>
-          <ul id="canDo" class="tips"></ul>
-
-          <div class="chip">Cosa non può fare</div>
-          <ul id="cannotDo" class="tips"></ul>
-
-          <p class="small" id="disclaimer" style="margin-top:12px"></p>
-        </div>
-
-        <div class="content tab-panel is-hidden" data-panel="prompt">
-          <div class="chip">Mini-guida ai prompt</div>
-          <ul id="promptTips" class="tips"></ul>
-        </div>
-
-        <div class="content tab-panel is-hidden" data-panel="sim">
-          <div class="chip">Preparati all’esame</div>
-          <p class="small">
-            Scegli i libri, il numero di domande (1–5) e rispondi per esteso.
-            Riceverai un <strong>feedback costruttivo</strong> su contenuti, collegamenti tra libri, correzioni e suggerimenti.
-          </p>
-
-          <div id="booksAllWrap" style="display:grid;gap:6px">
-            <label class="small">Libri (puoi selezionare anche tutti)</label>
-          </div>
-
-          <div style="margin-top:10px">
-            <label class="small">Numero di domande</label>
-            <select id="qCount" class="select" style="width:100%">
-              <option value="1">1 domanda</option>
-              <option value="2">2 domande</option>
-              <option value="3">3 domande</option>
-              <option value="4">4 domande</option>
-              <option value="5">5 domande</option>
-            </select>
-          </div>
-
-          <button id="examStartBtn" class="btn" style="width:100%;margin-top:12px">Avvia simulazione</button>
-
-          <div id="examPane" style="margin-top:14px;display:none">
-            <div class="chip">Domanda <span id="examProg">1/1</span></div>
-            <div id="examQuestion" style="margin:10px 0"></div>
-
-            <label class="small" for="studentAnswer">Risposta dello studente</label>
-            <textarea id="studentAnswer" class="input" rows="6" placeholder="Scrivi qui la tua risposta..."></textarea>
-
-            <div style="display:flex;gap:8px;margin-top:10px">
-              <button id="confirmAnswerBtn" class="btn">Conferma risposta</button>
-              <button id="nextBtn" class="btn secondary" disabled>Prossima domanda</button>
-            </div>
-
-            <div id="evalFeedback" class="small" style="margin-top:12px;display:none"></div>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <footer>
-      <span class="small">© <span id="year"></span> – Chatbot del corso • n8n + Nginx</span>
-    </footer>
+    </div>
   </div>
 
   <script>
-    /* ---------- ELEMENTI & INIT ---------- */
-    const chatLog = document.getElementById('chatLog');
-    const inputEl = document.getElementById('input');
-    const sendBtn = document.getElementById('sendBtn');
-    const micBtn = document.getElementById('micBtn');
-    const loader = document.getElementById('loader');
-
-    document.getElementById('labLogo').src = CONFIG.labLogoUrl;
-    document.getElementById('uniLogo').src = CONFIG.uniLogoUrl;
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    function listInto(id, arr){
-      const ul=document.getElementById(id); ul.innerHTML='';
-      arr.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
+    function showTab(tabName) {
+      document.querySelectorAll(".tab").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(tabName).classList.remove("hidden");
     }
-    listInto('canDo', CONFIG.canDo);
-    listInto('cannotDo', CONFIG.cannotDo);
-    listInto('promptTips', CONFIG.promptTips);
-    document.getElementById('disclaimer').textContent = CONFIG.disclaimer;
-
-    const themeSelect = document.getElementById('themeSelect');
-    function applyTheme(theme){
-      if(theme){ document.body.setAttribute('data-theme', theme); }
-      else { document.body.removeAttribute('data-theme'); }
-      localStorage.setItem('chat_theme', theme || '');
-    }
-    themeSelect.value = CONFIG.defaultTheme; applyTheme(CONFIG.defaultTheme);
-    themeSelect.addEventListener('change', e => applyTheme(e.target.value));
-
-    // Tabs
-    document.querySelectorAll('.tab').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('is-active'));
-        document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('is-hidden'));
-        btn.classList.add('is-active');
-        const panel = document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`);
-        if(panel) panel.classList.remove('is-hidden');
-      });
-    });
-
-    // Catalogo libri
-    const BOOKS_CATALOG = {
-      "Metodologia della ricerca educativa e didattica": [
-        { id:"met-1", titolo:"Libro A", codice:"MET1" },
-        { id:"met-2", titolo:"Libro B", codice:"MET2" },
-        { id:"met-3", titolo:"Libro C", codice:"MET3" }
-      ],
-      "Teorie e metodi di valutazione e progettazione scolastica": [
-        { id:"val-1", titolo:"Libro D", codice:"VAL1" },
-        { id:"val-2", titolo:"Libro E", codice:"VAL2" },
-        { id:"val-3", titolo:"Libro F", codice:"VAL3" }
-      ]
-    };
-    function renderBooksAll(){
-      const wrap = document.getElementById('booksAllWrap');
-      if(!wrap) return;
-      wrap.innerHTML = '<label class="small">Libri (puoi selezionare anche tutti)</label>';
-      Object.keys(BOOKS_CATALOG).forEach(disciplina=>{
-        const title = document.createElement('div');
-        title.style.fontWeight='600'; title.style.marginTop='6px'; title.textContent = disciplina;
-        wrap.appendChild(title);
-        BOOKS_CATALOG[disciplina].forEach(libro=>{
-          const row = document.createElement('label');
-          row.style.display='flex'; row.style.alignItems='center'; row.style.gap='8px'; row.style.margin='4px 0';
-          row.innerHTML = `<input type="checkbox" value="${libro.codice}"> ${libro.titolo}`;
-          wrap.appendChild(row);
-        });
-      });
-    }
-    renderBooksAll();
-
-    // Simulazione
-    const examStartBtn = document.getElementById('examStartBtn');
-    const examPane = document.getElementById('examPane');
-    const examQuestion = document.getElementById('examQuestion');
-    const studentAnswer = document.getElementById('studentAnswer');
-    const confirmAnswerBtn = document.getElementById('confirmAnswerBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const evalFeedback = document.getElementById('evalFeedback');
-    const examProg = document.getElementById('examProg');
-    const qCountSelect = document.getElementById('qCount');
-
-    let examState = { total:0, index:0, books:[], questions:[], current:null };
-
-    examStartBtn.addEventListener('click', async ()=>{
-      const books = Array.from(document.querySelectorAll('#booksAllWrap input[type="checkbox"]:checked')).map(i=>i.value);
-      if(books.length===0){ alert("Seleziona almeno un libro."); return; }
-      const total = Number(qCountSelect.value||1);
-      examState = { total, index:0, books, questions:[], current:null };
-      examState.questions = Array.from({length:total}).map((_,i)=>({
-        id:`Q${i+1}`,
-        prompt:`[Domanda ${i+1}] Testo della domanda dal set di libri selezionati (${books.join(", ")})`
-      }));
-      showNextQuestion();
-    });
-
-    function showNextQuestion(){
-      examState.index++;
-      if(examState.index > examState.total){
-        examPane.style.display='none';
-        addAssistantMessage("✅ Simulazione completata.");
-        return;
-      }
-      examState.current = examState.questions[examState.index-1];
-      examProg.textContent = `${examState.index}/${examState.total}`;
-      examQuestion.textContent = examState.current.prompt;
-      studentAnswer.value = ""; studentAnswer.disabled = false;
-      confirmAnswerBtn.disabled = false; nextBtn.disabled = true;
-      evalFeedback.style.display = "none";
-      examPane.style.display='block';
-    }
-
-    confirmAnswerBtn.addEventListener('click', async ()=>{
-      const answer = studentAnswer.value.trim();
-      if(!answer){ alert("Scrivi una risposta."); return; }
-      confirmAnswerBtn.disabled = true; studentAnswer.disabled = true; setLoading(true);
-      try{
-        const payload = {
-          type:"exam_answer", sessionId, questionId: examState.current.id,
-          userAnswer: answer, books: examState.books,
-          expectedFeedback: "Fornisci un feedback costruttivo valutando i contenuti, i collegamenti tra i libri, evidenzia errori evidenti e suggerisci cosa approfondire."
-        };
-        const res = await fetch(CONFIG.n8nWebhookUrl, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
-        const data = await res.json();
-        evalFeedback.style.display="block";
-        evalFeedback.textContent = data.feedback || "⚠️ Nessun feedback ricevuto.";
-        nextBtn.disabled = false;
-      }catch(e){
-        evalFeedback.style.display="block"; evalFeedback.textContent = "Errore durante la valutazione.";
-      }finally{ setLoading(false); }
-    });
-
-    nextBtn.addEventListener('click', ()=>{ showNextQuestion(); });
-
-    function genId(){ return crypto.getRandomValues(new Uint32Array(4)).join('-'); }
-
-    // Messaggi chat
-    function addAssistantMessage(text, {system=false}={}){
-      const row = document.createElement('div'); row.className = 'msg-row';
-      const avatar = document.createElement('img'); avatar.className = 'avatar'; avatar.src = CONFIG.botAvatarUrl; avatar.alt = 'Bot';
-      const msg = document.createElement('div'); msg.className = 'msg assistant';
-      const who = "Lab Balda Bot";
-      msg.innerHTML = `<span class="role">${who}</span>` + formatAnswer(text);
-      if(!system) msg.appendChild(renderFeedback(genId()));
-      row.appendChild(avatar); row.appendChild(msg); chatLog.appendChild(row);
-      chatLog.scrollTop = chatLog.scrollHeight;
-    }
-    function addUserMessage(text){
-      const msg = document.createElement('div'); msg.className = 'msg user';
-      msg.innerHTML = `<span class="role">Tu</span>` + sanitizeBasic(text);
-      chatLog.appendChild(msg); chatLog.scrollTop = chatLog.scrollHeight;
-    }
-    function renderFeedback(messageId){
-      const wrap = document.createElement('div'); wrap.className = 'feedback';
-      const up = document.createElement('button'); up.className='fb-btn'; up.textContent='👍'; up.title='Utile'; up.setAttribute('aria-pressed','false');
-      const down = document.createElement('button'); down.className='fb-btn'; down.textContent='👎'; down.title='Non utile'; down.setAttribute('aria-pressed','false');
-      const form = document.createElement('div'); form.className='fb-form';
-      form.innerHTML = `<textarea placeholder="Aggiungi un commento (facoltativo)…"></textarea>
-                        <div class='fb-actions'><button class='fb-submit'>Invia feedback</button><button class='fb-cancel'>Annulla</button></div>`;
-      let rating = null;
-      function select(val){ rating = val; up.setAttribute('aria-pressed', val==='up'); down.setAttribute('aria-pressed', val==='down'); form.style.display='block'; }
-      up.addEventListener('click', ()=> select('up')); down.addEventListener('click', ()=> select('down'));
-      form.querySelector('.fb-cancel').addEventListener('click', ()=>{ rating=null; up.setAttribute('aria-pressed','false'); down.setAttribute('aria-pressed','false'); form.style.display='none'; });
-      form.querySelector('.fb-submit').addEventListener('click', async ()=>{
-        const comment = form.querySelector('textarea').value.trim();
-        try { await sendFeedback({ messageId, rating, comment }); wrap.innerHTML = `<span class='small'>✅ Grazie per il feedback!</span>`; }
-        catch(e){ wrap.appendChild(document.createElement('div')).innerHTML = `<span class='small'>⚠️ Errore invio feedback.</span>`; }
-      });
-      wrap.appendChild(up); wrap.appendChild(down); wrap.appendChild(form); return wrap;
-    }
-
-    function setLoading(v){ loader.style.display = v ? 'flex' : 'none'; sendBtn.disabled = v; }
-
-    const sessionId = (()=>{ const key='chat_session_id'; const existing=localStorage.getItem(key); if(existing) return existing; const id=genId(); localStorage.setItem(key,id); return id; })();
-
-    async function withTimeout(promise, ms){
-      return Promise.race([ promise, new Promise((_, rej)=> setTimeout(()=> rej(new Error('timeout')), ms)) ]);
-    }
-
-    async function sendToN8N(userText){
-      const payload = { message: userText, sessionId };
-      const res = await fetch(CONFIG.n8nWebhookUrl, { method:'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), mode:'cors', cache:'no-store', credentials:'omit' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const ct = res.headers.get('content-type') || '';
-      if (ct.includes('application/json')) { const json = await res.json(); return json.answer ?? json.data?.answer ?? JSON.stringify(json); }
-      return await res.text();
-    }
-
-    async function sendFeedback({ messageId, rating, comment }){
-      if(!CONFIG.feedbackWebhookUrl) throw new Error('feedbackWebhookUrl non configurato');
-      const lastUserMsg = Array.from(document.querySelectorAll('.msg.user')).pop();
-      const lastAssistantRow = Array.from(document.querySelectorAll('.msg.assistant')).pop();
-      const payload = {
-        sessionId, messageId, rating, comment: comment || null, timestamp: new Date().toISOString(), userAgent: navigator.userAgent,
-        lastUserText: lastUserMsg ? lastUserMsg.textContent.replace(/^Tu\s*/, '') : null,
-        assistantText: lastAssistantRow ? lastAssistantRow.textContent.replace(/^.+?\s*/, '') : null
-      };
-      const headers = { 'Content-Type': 'application/json' };
-      const res = await withTimeout(fetch(CONFIG.feedbackWebhookUrl, { method:'POST', headers, body: JSON.stringify(payload) }), CONFIG.fetchOptions.timeoutMs);
-      if(!res.ok) throw new Error(`HTTP ${res.status}`); return true;
-    }
-
-    async function handleSend(){
-      const text = inputEl.value.trim(); if(!text) return;
-      addUserMessage(text); inputEl.value = '';
-      try{ setLoading(true); const reply = await sendToN8N(text); addAssistantMessage(reply); }
-      catch(err){ addAssistantMessage(`⚠️ Errore durante il recupero della risposta. Dettagli: <code>${escapeHtml(err.message)}</code>`); }
-      finally{ setLoading(false); }
-    }
-    sendBtn.addEventListener('click', handleSend);
-    inputEl.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
-
-    const btnUp = document.getElementById('scrollUp');
-    const btnDown = document.getElementById('scrollDown');
-    btnUp.addEventListener('click', ()=> chatLog.scrollBy({ top: -220, behavior: 'smooth' }));
-    btnDown.addEventListener('click', ()=> chatLog.scrollBy({ top: 220, behavior: 'smooth' }));
-
-    // Input vocale
-    let recognition = null;
-    if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      recognition = new SR(); recognition.lang = 'it-IT'; recognition.interimResults = false; recognition.maxAlternatives = 1;
-      recognition.onresult = (event)=>{ const transcript = event.results[0][0].transcript; inputEl.value = (inputEl.value + ' ' + transcript).trim(); inputEl.focus(); };
-      recognition.onerror = ()=>{ micBtn.classList.remove('recording'); };
-      recognition.onend = ()=>{ micBtn.classList.remove('recording'); };
-      micBtn.addEventListener('click', ()=>{ if(micBtn.classList.contains('recording')){ recognition.stop(); return; } try { recognition.start(); micBtn.classList.add('recording'); } catch {} });
-    } else { micBtn.disabled = true; micBtn.title = 'Input vocale non supportato nel browser'; }
-
-    addAssistantMessage(CONFIG.welcome, {system:true});
-
-    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[s])); }
-    function mdToHtml(s){
-      let out = escapeHtml(String(s));
-      out = out.replace(/^ {0,3}#{1,6}\s*(.+)$/gm, '<strong>$1</strong>');
-      out = out.replace(/(\*\*|__)(.+?)\1/g, '<strong>$2</strong>');
-      out = out.replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>');
-      out = out.replace(/(^|[^_])_(?!\s)([^_]+?)_(?!_)/g, '$1<em>$2</em>');
-      out = out.replace(/`([^`]+?)`/g, '<code>$1</code>');
-      out = out.replace(/^[*-]\s+/gm, '• ');
-      out = out.replace(/\n/g, '<br/>');
-      return out;
-    }
-    function sanitizeBasic(str){ return escapeHtml(String(str)).replace(/\n/g,'<br/>'); }
-    function formatAnswer(str){ return mdToHtml(str); }
-    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
